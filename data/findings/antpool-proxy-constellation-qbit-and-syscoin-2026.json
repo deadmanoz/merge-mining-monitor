@@ -1,0 +1,62 @@
+{
+  "slug": "antpool-proxy-constellation-qbit-and-syscoin-2026",
+  "title": "Clustered 2026 Qbit launches and Syscoin exits trace AntPool-linked pools",
+  "category": "dataset-note",
+  "status": "monitoring",
+  "observed_at": "2026-07-21",
+  "published_at": "2026-12-30",
+  "affected_sources": ["auxpow:qbit", "auxpow:syscoin", "auxpow:namecoin", "auxpow:elastos"],
+  "summary": "Three closely timed operational shifts—an 8.5-hour Qbit launch across five pools on July 21, a late-October Syscoin exit paired with Luxor and BTC.com wallet switches, and an earlier April 2024 CORE address rotation—trace the AntPool-linked pool cluster through on-chain evidence.",
+  "body": "Independent block-template research has long grouped several separately branded Bitcoin pools around AntPool's Stratum infrastructure.[^1] Three date-pinned shifts in the monitor's AuxPoW and protocol-commitment layers trace the same group through child-chain and coinbase records without relying on Stratum observation.\n\nWhen Qbit (a witness-v2 P2MR AuxPoW chain) launched in July 2026, adoption unfolded in three waves.[^2] Luxor started solo at Bitcoin `958,405` (`2026-07-17 11:46 UTC`).[^3] Four days later on July 21, five separately tagged pools activated Qbit within an `8.5`-hour span—AntPool (`958,982`, `07:59 UTC`), BTC.com (`958,992`, `10:12 UTC`), SecPool (`959,005`, `12:13 UTC`), Poolin (`959,019`, `14:25 UTC`), and Binance Pool (`959,033`, `16:30 UTC`)—followed by Ultimus Pool (`959,247`) and WhitePool (`959,740`).[^4] Six of those seven pools (all except SecPool) pay the exact same unmapped Qbit P2MR address (`qb1zkq6x308cjzhn8ke945yzm9cu4yft98rgkv6qg50ndrsdy4gdl02qzvytm3`), whereas F2Pool joined eight days later at `960,097` (`2026-07-29 11:17 UTC`) with its own tag and script.[^5]\n\nA second clustered shift arrived in late October 2026. Following earlier Syscoin exits by ViaBTC (June 28), SecPool (August 17), and Ultimus Pool (September 15), four cluster pools—WhitePool (`973,195`, Oct 26), BTC.com (`973,662`, Oct 29), Luxor (`973,714`, Oct 29), and Binance Pool (`973,810`, Oct 30)—all dropped Syscoin to zero through December 30, leaving only AntPool, F2Pool, and SpiderPool active on Syscoin. Inside the same five-day window (`973,195`–`973,961`, Oct 26–31), Luxor (`973,761`, Oct 30 `01:41 UTC`) and BTC.com (`973,961`, Oct 31 `10:03 UTC`) moved off a shared legacy Namecoin/Elastos address pair onto the Namecoin address associated with AntPool (`nc1q2ml905jv7gx0d8z5f7kl23af0vtrjk4j0llmwr`) and the shared Elastos address `EexDsiXag2rH4f7VTPNziYdGJdcxCnvGW6` (previously seen on Braiins Pool blocks before Braiins's June 30 cutover and now unmapped because its operator is unconfirmed).[^6]\n\nA similar grouping appeared earlier in the Core DAO commitment layer: on April 18, 2024, Binance Pool (`839,743`, `08:11 UTC`), Luxor (`839,744`, `08:16 UTC`), AntPool (`839,748`, `09:00 UTC`), and BTC.com (`839,761`, `10:59 UTC`) all rotated their declared `CORE` reward addresses within `2` hours `48` minutes.[^7] Shared child wallets and closely timed cutovers document operational associations rather than proving pool ownership, template authorship, or wallet control.",
+  "anchors": [
+    { "kind": "btc-height", "value": "839743", "label": "April 2024 CORE rotation start (Binance Pool)" },
+    { "kind": "btc-height", "value": "958405", "label": "Luxor solo Qbit launch (17 Jul)" },
+    { "kind": "btc-height", "value": "958982", "label": "AntPool cluster Qbit launch (21 Jul)" },
+    { "kind": "btc-height", "value": "960097", "label": "F2Pool Qbit launch (29 Jul)" },
+    { "kind": "btc-height", "value": "973714", "label": "Luxor final Syscoin parent (29 Oct)" },
+    { "kind": "btc-height", "value": "973761", "label": "Luxor NMC/ELA wallet cutover (30 Oct)" },
+    { "kind": "source", "value": "auxpow:qbit" },
+    { "kind": "source", "value": "auxpow:syscoin" },
+    { "kind": "source", "value": "auxpow:namecoin" },
+    { "kind": "source", "value": "auxpow:elastos" },
+    { "kind": "pool", "value": "AntPool" },
+    { "kind": "pool", "value": "Luxor" },
+    { "kind": "pool", "value": "BTC.com" },
+    { "kind": "pool", "value": "Binance Pool" }
+  ],
+  "figures": [
+    {
+      "kind": "event-timeline",
+      "caption": "2026 Qbit launch waves, Syscoin pool exits, and late-October wallet cutovers across AntPool-linked pools.",
+      "accessible_summary": "Luxor began Qbit solo on July 17, 2026, followed by five AntPool-cluster pools launching within 8.5 hours on July 21 and F2Pool on July 29; after SecPool and Ultimus dropped Syscoin in August and September, WhitePool, BTC.com, Luxor, and Binance Pool dropped Syscoin across October 26–30 as Luxor and BTC.com switched Namecoin and Elastos payouts across October 30–31 to shared cluster addresses.",
+      "summary": [
+        { "label": "Qbit cluster wave", "value": "5 pools / 8.5h", "detail": "21 Jul (4 of 5 share one P2MR wallet)" },
+        { "label": "Syscoin active pools", "value": "3 left", "detail": "Only AntPool, F2Pool & SpiderPool in Nov–Dec" },
+        { "label": "Oct 30–31 cutover", "value": "Luxor + BTC.com", "detail": "Switched to shared NMC & ELA addresses" }
+      ],
+      "events": [
+        { "t": "2026-07-17T11:46", "lane": "Qbit launch", "label": "Luxor", "detail": "958,405" },
+        { "t": "2026-07-21T07:59", "lane": "Qbit launch", "label": "5-pool wave", "detail": "8.5h (4 share P2MR)" },
+        { "t": "2026-07-29T11:17", "lane": "Qbit launch", "label": "F2Pool", "detail": "960,097" },
+        { "t": "2026-08-17T16:51", "lane": "Syscoin exit", "label": "SecPool", "detail": "962,915" },
+        { "t": "2026-09-15T06:04", "lane": "Syscoin exit", "label": "Ultimus", "detail": "967,083" }
+      ],
+      "intervals": [
+        { "from": "2026-10-26", "to": "2026-10-30", "lane": "Syscoin exit", "label": "4-pool exit" },
+        { "from": "2026-10-30", "to": "2026-12-30", "lane": "Syscoin exit", "label": "3 pools remain" },
+        { "from": "2026-10-30", "to": "2026-10-31", "lane": "Wallet shift", "label": "Luxor & BTC.com → shared NMC/ELA" }
+      ],
+      "x_ticks": ["2026-07-17T11:46", "2026-08-17", "2026-09-15", "2026-10-30", "2026-12-30"],
+      "note": "Verified through 2026-12-30 (BTC 982,270); child payout addresses indicate operational associations, not wallet control."
+    }
+  ],
+  "references": [
+    { "id": 1, "label": "b10c.me - Block Template Similarity Among Bitcoin Mining Pools", "url": "https://b10c.me/observations/12-template-similarity/" },
+    { "id": 2, "label": "Qbit source repository (Qbit 1.0.0 pinned revision)", "url": "https://github.com/Qbit-Org/qbit/tree/70fea84f5becfb57463247af09790df5ddd424f8" },
+    { "id": 3, "label": "mempool.space - Canonical Bitcoin block 958,405", "url": "https://mempool.space/block/958405" },
+    { "id": 4, "label": "mempool.space - Canonical Bitcoin block 958,982", "url": "https://mempool.space/block/958982" },
+    { "id": 5, "label": "mempool.space - Canonical Bitcoin block 960,097", "url": "https://mempool.space/block/960097" },
+    { "id": 6, "label": "mempool.space - Canonical Bitcoin block 973,761", "url": "https://mempool.space/block/973761" },
+    { "id": 7, "label": "mempool.space - Canonical Bitcoin block 839,743", "url": "https://mempool.space/block/839743" }
+  ]
+}

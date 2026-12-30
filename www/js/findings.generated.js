@@ -3,6 +3,79 @@
 
 export const FINDINGS = [
   {
+    "slug": "antpool-proxy-constellation-qbit-and-syscoin-2026",
+    "title": "Clustered 2026 Qbit launches and Syscoin exits trace AntPool-linked pools",
+    "category": "dataset-note",
+    "status": "monitoring",
+    "observed_at": "2026-07-21",
+    "published_at": "2026-12-30",
+    "affected_sources": [
+      "auxpow:qbit",
+      "auxpow:syscoin",
+      "auxpow:namecoin",
+      "auxpow:elastos"
+    ],
+    "summary": "Three closely timed operational shifts—an 8.5-hour Qbit launch across five pools on July 21, a late-October Syscoin exit paired with Luxor and BTC.com wallet switches, and an earlier April 2024 CORE address rotation—trace the AntPool-linked pool cluster through on-chain evidence.",
+    "body": "Independent block-template research has long grouped several separately branded Bitcoin pools around AntPool's Stratum infrastructure.[^1] Three date-pinned shifts in the monitor's AuxPoW and protocol-commitment layers trace the same group through child-chain and coinbase records without relying on Stratum observation.\n\nWhen Qbit (a witness-v2 P2MR AuxPoW chain) launched in July 2026, adoption unfolded in three waves.[^2] Luxor started solo at Bitcoin `958,405` (`2026-07-17 11:46 UTC`).[^3] Four days later on July 21, five separately tagged pools activated Qbit within an `8.5`-hour span—AntPool (`958,982`, `07:59 UTC`), BTC.com (`958,992`, `10:12 UTC`), SecPool (`959,005`, `12:13 UTC`), Poolin (`959,019`, `14:25 UTC`), and Binance Pool (`959,033`, `16:30 UTC`)—followed by Ultimus Pool (`959,247`) and WhitePool (`959,740`).[^4] Six of those seven pools (all except SecPool) pay the exact same unmapped Qbit P2MR address (`qb1zkq6x308cjzhn8ke945yzm9cu4yft98rgkv6qg50ndrsdy4gdl02qzvytm3`), whereas F2Pool joined eight days later at `960,097` (`2026-07-29 11:17 UTC`) with its own tag and script.[^5]\n\nA second clustered shift arrived in late October 2026. Following earlier Syscoin exits by ViaBTC (June 28), SecPool (August 17), and Ultimus Pool (September 15), four cluster pools—WhitePool (`973,195`, Oct 26), BTC.com (`973,662`, Oct 29), Luxor (`973,714`, Oct 29), and Binance Pool (`973,810`, Oct 30)—all dropped Syscoin to zero through December 30, leaving only AntPool, F2Pool, and SpiderPool active on Syscoin. Inside the same five-day window (`973,195`–`973,961`, Oct 26–31), Luxor (`973,761`, Oct 30 `01:41 UTC`) and BTC.com (`973,961`, Oct 31 `10:03 UTC`) moved off a shared legacy Namecoin/Elastos address pair onto the Namecoin address associated with AntPool (`nc1q2ml905jv7gx0d8z5f7kl23af0vtrjk4j0llmwr`) and the shared Elastos address `EexDsiXag2rH4f7VTPNziYdGJdcxCnvGW6` (previously seen on Braiins Pool blocks before Braiins's June 30 cutover and now unmapped because its operator is unconfirmed).[^6]\n\nA similar grouping appeared earlier in the Core DAO commitment layer: on April 18, 2024, Binance Pool (`839,743`, `08:11 UTC`), Luxor (`839,744`, `08:16 UTC`), AntPool (`839,748`, `09:00 UTC`), and BTC.com (`839,761`, `10:59 UTC`) all rotated their declared `CORE` reward addresses within `2` hours `48` minutes.[^7] Shared child wallets and closely timed cutovers document operational associations rather than proving pool ownership, template authorship, or wallet control.",
+    "anchors": [
+      { "kind": "btc-height", "value": "839743", "label": "April 2024 CORE rotation start (Binance Pool)" },
+      { "kind": "btc-height", "value": "958405", "label": "Luxor solo Qbit launch (17 Jul)" },
+      { "kind": "btc-height", "value": "958982", "label": "AntPool cluster Qbit launch (21 Jul)" },
+      { "kind": "btc-height", "value": "960097", "label": "F2Pool Qbit launch (29 Jul)" },
+      { "kind": "btc-height", "value": "973714", "label": "Luxor final Syscoin parent (29 Oct)" },
+      { "kind": "btc-height", "value": "973761", "label": "Luxor NMC/ELA wallet cutover (30 Oct)" },
+      { "kind": "source", "value": "auxpow:qbit" },
+      { "kind": "source", "value": "auxpow:syscoin" },
+      { "kind": "source", "value": "auxpow:namecoin" },
+      { "kind": "source", "value": "auxpow:elastos" },
+      { "kind": "pool", "value": "AntPool" },
+      { "kind": "pool", "value": "Luxor" },
+      { "kind": "pool", "value": "BTC.com" },
+      { "kind": "pool", "value": "Binance Pool" }
+    ],
+    "figures": [
+      {
+        "kind": "event-timeline",
+        "caption": "2026 Qbit launch waves, Syscoin pool exits, and late-October wallet cutovers across AntPool-linked pools.",
+        "accessible_summary": "Luxor began Qbit solo on July 17, 2026, followed by five AntPool-cluster pools launching within 8.5 hours on July 21 and F2Pool on July 29; after SecPool and Ultimus dropped Syscoin in August and September, WhitePool, BTC.com, Luxor, and Binance Pool dropped Syscoin across October 26–30 as Luxor and BTC.com switched Namecoin and Elastos payouts across October 30–31 to shared cluster addresses.",
+        "summary": [
+          { "label": "Qbit cluster wave", "value": "5 pools / 8.5h", "detail": "21 Jul (4 of 5 share one P2MR wallet)" },
+          { "label": "Syscoin active pools", "value": "3 left", "detail": "Only AntPool, F2Pool & SpiderPool in Nov–Dec" },
+          { "label": "Oct 30–31 cutover", "value": "Luxor + BTC.com", "detail": "Switched to shared NMC & ELA addresses" }
+        ],
+        "x_ticks": [
+          "2026-07-17T11:46",
+          "2026-08-17",
+          "2026-09-15",
+          "2026-10-30",
+          "2026-12-30"
+        ],
+        "events": [
+          { "t": "2026-07-17T11:46", "lane": "Qbit launch", "label": "Luxor", "detail": "958,405" },
+          { "t": "2026-07-21T07:59", "lane": "Qbit launch", "label": "5-pool wave", "detail": "8.5h (4 share P2MR)" },
+          { "t": "2026-07-29T11:17", "lane": "Qbit launch", "label": "F2Pool", "detail": "960,097" },
+          { "t": "2026-08-17T16:51", "lane": "Syscoin exit", "label": "SecPool", "detail": "962,915" },
+          { "t": "2026-09-15T06:04", "lane": "Syscoin exit", "label": "Ultimus", "detail": "967,083" }
+        ],
+        "intervals": [
+          { "from": "2026-10-26", "to": "2026-10-30", "lane": "Syscoin exit", "label": "4-pool exit" },
+          { "from": "2026-10-30", "to": "2026-12-30", "lane": "Syscoin exit", "label": "3 pools remain" },
+          { "from": "2026-10-30", "to": "2026-10-31", "lane": "Wallet shift", "label": "Luxor & BTC.com → shared NMC/ELA" }
+        ],
+        "note": "Verified through 2026-12-30 (BTC 982,270); child payout addresses indicate operational associations, not wallet control."
+      }
+    ],
+    "references": [
+      { "id": 1, "label": "b10c.me - Block Template Similarity Among Bitcoin Mining Pools", "url": "https://b10c.me/observations/12-template-similarity/" },
+      { "id": 2, "label": "Qbit source repository (Qbit 1.0.0 pinned revision)", "url": "https://github.com/Qbit-Org/qbit/tree/70fea84f5becfb57463247af09790df5ddd424f8" },
+      { "id": 3, "label": "mempool.space - Canonical Bitcoin block 958,405", "url": "https://mempool.space/block/958405" },
+      { "id": 4, "label": "mempool.space - Canonical Bitcoin block 958,982", "url": "https://mempool.space/block/958982" },
+      { "id": 5, "label": "mempool.space - Canonical Bitcoin block 960,097", "url": "https://mempool.space/block/960097" },
+      { "id": 6, "label": "mempool.space - Canonical Bitcoin block 973,761", "url": "https://mempool.space/block/973761" },
+      { "id": 7, "label": "mempool.space - Canonical Bitcoin block 839,743", "url": "https://mempool.space/block/839743" }
+    ]
+  },
+  {
     "slug": "elastos-exploit-halt-2026-07",
     "title": "Elastos main chain halts and rewinds after monetary-overflow exploit",
     "category": "chain-incident",
@@ -14,7 +87,7 @@ export const FINDINGS = [
       "auxpow:elastos"
     ],
     "summary": "An int64 output-sum overflow halted the Elastos main chain on 2026-07-20 at height 2,260,595; operators rewound to height 2,260,450 and restarted AuxPoW production on 29 July.",
-    "body": "A transaction whose outputs overflowed signed 64-bit arithmetic passed validation between heights `2,260,451` and `2,260,595` (145 blocks) on 20 July 2026 before operators halted the network.[^1][^2]\n\nElastos released a fixed node (`ela` v1.0.2), rewound to last-clean height `2,260,450`, and resumed AuxPoW block production on 29 July 2026.[^2]\n\nThe 22 AuxPoW events originally captured inside the exploit window (`2,260,471` to `2,260,586`, Bitcoin parents `958,873` to `958,903`) remain preserved as canonical Bitcoin evidence and are marked displaced on the child chain. Recapture of the recovered chain added 17 AuxPoW events across heights `2,260,451` to `2,260,595` (`2,260,461` on 29 July at 15:39 UTC through `2,260,594` on 30 July), with overlapping heights such as `2,260,483`, `2,260,518`, and `2,260,568` retaining both child hashes. Because the monitor's self-hosted node initially remained on the discarded `2,260,595` tip until rolled back and backfilled, this source continued to read stale until recapture caught up with the recovered chain.",
+    "body": "A transaction whose outputs overflowed signed 64-bit arithmetic passed validation between heights `2,260,451` and `2,260,595` (145 blocks) on 20 July 2026 before operators halted the network.[^1][^2]\n\nElastos released a fixed node (`ela` v1.0.2), rewound to last-clean height `2,260,450`, and resumed AuxPoW block production on 29 July 2026 (`2,260,461`, Bitcoin `960,126`).[^2] For the first `~14` hours after restart (`2,260,461` to `2,260,543`), F2Pool alone supplied Bitcoin-difficulty AuxPoW parents before Luxor, AntPool, and SecPool reconnected on 30 July. ViaBTC never reconnected and formally discontinued its ELA pool on 4 August, and weekly capture volume has stayed lower through December 2026 (`321` to `455` events/week across 21 full post-recovery weeks versus `475` to `540` pre-halt).[^3]\n\nThe `22` AuxPoW events originally captured inside the exploit window (`2,260,471` to `2,260,586`, Bitcoin parents `958,873` to `958,903`) remain preserved as canonical Bitcoin evidence and are marked displaced on the child chain. Recapture of the recovered chain added `17` AuxPoW events across heights `2,260,451` to `2,260,595` (`2,260,461` on 29 July at 15:39 UTC through `2,260,594` on 30 July), with overlapping heights such as `2,260,483`, `2,260,518`, and `2,260,568` retaining both child hashes.\n\nBecause the monitor's self-hosted node initially remained on the discarded `2,260,595` tip until rolled back and backfilled, this source continued to read stale until recapture caught up with the recovered chain. (Updated `2026-12-30` to add F2Pool's solo restart window, ViaBTC's August 4 discontinuation, and post-recovery weekly counts through December 2026.)",
     "anchors": [
       { "kind": "child-height", "value": "2260450", "label": "last clean block" },
       { "kind": "child-height", "value": "2260451", "label": "first affected / recovered height" },
@@ -24,12 +97,12 @@ export const FINDINGS = [
     "figures": [
       {
         "kind": "series-chart",
-        "caption": "Weekly Elastos AuxPoW captures across the July 20 halt, 29 July restart, and post-recovery baseline.",
-        "accessible_summary": "Weekly Elastos AuxPoW captures held at 475 to 540 before dropping to 68 in the July 20 halt week, recovering to 233 in the July 27 restart week and 377 to 431 per week through early September.",
+        "caption": "Weekly Elastos AuxPoW captures across the July 20 halt, 29 July restart, and post-recovery baseline through December 2026.",
+        "accessible_summary": "Weekly Elastos AuxPoW captures held at 475 to 540 before dropping to 68 in the July 20 halt week, recovering to 233 in the July 27 restart week and holding at 321 to 455 per week across 21 full post-recovery weeks through December 27, 2026.",
         "summary": [
-          { "label": "Pre-halt", "value": "475-540", "detail": "Captured AuxPoW events per full week" },
+          { "label": "Pre-halt", "value": "475–540", "detail": "Captured AuxPoW events per full week" },
           { "label": "Rewind", "value": "2,260,450", "detail": "22 displaced, 17 recovered in 145-block window" },
-          { "label": "Post-recovery", "value": "377-431", "detail": "Weekly AuxPoW captures across Aug to early Sep" }
+          { "label": "Post-recovery", "value": "321–455", "detail": "Weekly AuxPoW captures across Aug–Dec 2026" }
         ],
         "y_label": "captured events / week",
         "y_min": 0.0,
@@ -52,30 +125,518 @@ export const FINDINGS = [
               { "t": "2026-08-17", "v": 381.0 },
               { "t": "2026-08-24", "v": 402.0 },
               { "t": "2026-08-31", "v": 430.0 },
-              { "t": "2026-09-07", "v": 377.0 }
+              { "t": "2026-09-07", "v": 377.0 },
+              { "t": "2026-09-14", "v": 409.0 },
+              { "t": "2026-09-21", "v": 387.0 },
+              { "t": "2026-09-28", "v": 409.0 },
+              { "t": "2026-10-05", "v": 427.0 },
+              { "t": "2026-10-12", "v": 455.0 },
+              { "t": "2026-10-19", "v": 428.0 },
+              { "t": "2026-10-26", "v": 414.0 },
+              { "t": "2026-11-02", "v": 364.0 },
+              { "t": "2026-11-09", "v": 359.0 },
+              { "t": "2026-11-16", "v": 421.0 },
+              { "t": "2026-11-23", "v": 389.0 },
+              { "t": "2026-11-30", "v": 372.0 },
+              { "t": "2026-12-07", "v": 365.0 },
+              { "t": "2026-12-14", "v": 321.0 },
+              { "t": "2026-12-21", "v": 332.0 }
             ]
           }
         ],
         "markers": [
-          { "t": "2026-07-20", "label": "Chain halts", "detail": "Tip 2,260,595" },
-          { "t": "2026-07-29", "label": "Recovered restart", "detail": "Rewound to 2,260,450" }
+          { "t": "2026-07-20", "label": "Halt & rewind", "detail": "20–29 Jul · tip 2,260,450" }
         ],
         "bands": [
-          { "from": "2026-07-20", "to": "2026-07-29", "label": "Halt and rewind", "detail": "9-day stop before recovered blocks" }
+          { "from": "2026-07-20", "to": "2026-07-29", "label": "Halt", "detail": "9-day stop" }
         ],
         "x_ticks": [
           "2026-06-08",
-          "2026-07-06",
-          "2026-07-27",
-          "2026-08-17",
-          "2026-09-07"
+          "2026-07-20",
+          "2026-09-07",
+          "2026-11-02",
+          "2026-12-21"
         ],
-        "note": "Monday-start UTC weeks of child_block_time; 20 Jul includes 22 displaced exploit-window events, 27 Jul is partial from the 29 Jul restart. Queried 2026-12-16."
+        "note": "Completed Monday-start UTC weeks through 2026-12-27 (plus 142 events on 28–30 Dec); 20 Jul includes 22 displaced exploit-window events and 27 Jul is partial from the 29 Jul restart. Queried 2026-12-30."
       }
     ],
     "references": [
       { "id": 1, "label": "Elastos - Main Chain Security Jul 20 2026 Incident Update", "url": "https://blog.elastos.net/announcement/july20-security-update/" },
-      { "id": 2, "label": "Elastos - Main Chain Postmortem: July 20 Value-Overflow Incident and Recovery", "url": "https://blog.elastos.net/announcement/main-chain-postmortem-august/" }
+      { "id": 2, "label": "Elastos - Main Chain Postmortem: July 20 Value-Overflow Incident and Recovery", "url": "https://blog.elastos.net/announcement/main-chain-postmortem-august/" },
+      { "id": 3, "label": "ViaBTC Support - Announcement on the Discontinuation of ELA Pool (Aug 4, 2026)", "url": "https://support.viabtc.com/hc/en-us/articles/16982496902159-Announcement-on-the-Discontinuation-of-ELA-Pool" }
+    ]
+  },
+  {
+    "slug": "exsat-loses-viabtc-and-f2pool-2026",
+    "title": "exSat coinbase declarations drop ~38% as ViaBTC and F2Pool stop tagging",
+    "category": "pool-exit",
+    "status": "monitoring",
+    "observed_at": "2026-07-20",
+    "published_at": "2026-12-30",
+    "affected_sources": [
+      "live-chaintip:bitcoin:core",
+      "auxpow:syscoin",
+      "auxpow:elastos"
+    ],
+    "summary": "Four exSat synchronizer accounts have been actively declared across at least six identified Bitcoin pools; ViaBTC stopped declaring viabtc21.sat on July 20 alongside its Syscoin and Elastos pool closures, and F2Pool dropped f2pool.sat on October 14.",
+    "body": "Of the five pool accounts listed in exSat's mainnet synchronizer configuration, four have actively appeared in valid `EXSAT` `OP_RETURN` Bitcoin coinbase declarations: `antpoole.sat`, `f2pool.sat`, `viabtc21.sat`, and `spider.sat` (`maxipool.sat` has zero observed blocks).[^1] Consistent with the monitor's distinction between declared protocol accounts and Bitcoin mining pools, those four accounts span at least six identified Bitcoin pools: `antpoole.sat` appears on `19,627` canonical AntPool blocks, `3,233` SecPool blocks, and `331` Mining Squared blocks (`77` unknown), while the other three accounts track F2Pool, ViaBTC, and SpiderPool.\n\nViaBTC scaled back across three secondary ecosystems during summer 2026. It stopped merge-mining Syscoin after Bitcoin `955,862` (`2026-06-28 23:28:14 UTC`), formally announcing its SYS pool shutdown on June 29.[^2] On July 20, the same day the Elastos monetary-overflow halt began, `viabtc21.sat` declarations (`85` to `112` per week from May through July 19) dropped to `2` blocks ending at `958,823` (`04:29:18 UTC`) and have remained at `0` for `23` consecutive weeks through December 30.[^3] ViaBTC never returned to Elastos after the July 29 rollback and formally discontinued its ELA pool on August 4.[^4]\n\nThree months later on October 14, F2Pool's `f2pool.sat` declarations—running `97` to `197` per week across May through October 11 (`133` to `197` from mid-June onward)—ceased regular tagging at height `971,443`.[^5] Across the `11` weeks from October 15 through December 30, only `9` stray F2Pool blocks (`972,099`, `974,355`, `975,765`, `975,867`, `976,042`, `977,116`, `979,749`, `979,804`, and `981,373`) carried `f2pool.sat`, consistent with an un-updated server, while `antpoole.sat` (`201`–`281/week`, including SecPool) and `spider.sat` (`45`–`96/week`) continued steadily. Combined weekly `EXSAT` declarations across all accounts fell from `451`–`569` per week (averaging `507`) in May through mid-July to `267`–`342` per week (averaging `315`, down `38%`) across the ten completed weeks after F2Pool stopped. Because exSat can also credit a synchronizer's registered payout address ahead of coinbase `EXSAT` markers, this observation strictly tracks coinbase declarations rather than claiming total synchronizer exit or account control.",
+    "anchors": [
+      { "kind": "btc-height", "value": "955862", "label": "ViaBTC final Syscoin parent (28 Jun)" },
+      { "kind": "btc-height", "value": "958823", "label": "ViaBTC final viabtc21.sat declaration (20 Jul)" },
+      { "kind": "btc-height", "value": "971443", "label": "F2Pool final regular f2pool.sat declaration (14 Oct)" },
+      { "kind": "source", "value": "live-chaintip:bitcoin:core" },
+      { "kind": "source", "value": "auxpow:syscoin" },
+      { "kind": "source", "value": "auxpow:elastos" },
+      { "kind": "pool", "value": "ViaBTC" },
+      { "kind": "pool", "value": "F2Pool" }
+    ],
+    "figures": [
+      {
+        "kind": "series-chart",
+        "caption": "Weekly canonical Bitcoin blocks declaring f2pool.sat and viabtc21.sat from May through December 2026.",
+        "accessible_summary": "ViaBTC's viabtc21.sat declarations fell from 85–112 per week to zero after July 20, 2026, and F2Pool's f2pool.sat fell from 97–197 per week to 0–2 stray blocks per week after October 14, 2026, cutting total weekly EXSAT declarations by about 38%.",
+        "summary": [
+          { "label": "viabtc21.sat", "value": "0 since 20 Jul", "detail": "23+ weeks after BTC 958,823" },
+          { "label": "f2pool.sat", "value": "9 strays / 11 wk", "detail": "Dropped 14 Oct (BTC 971,443)" },
+          { "label": "Active accounts left", "value": "2 of 4 accounts", "detail": "antpoole.sat (incl. SecPool) & spider.sat" }
+        ],
+        "y_label": "canonical EXSAT declarations / week",
+        "y_min": 0.0,
+        "series": [
+          {
+            "label": "f2pool.sat",
+            "mark": "line",
+            "style": "solid",
+            "points": [
+              { "t": "2026-05-04", "v": 111.0 },
+              { "t": "2026-05-11", "v": 113.0 },
+              { "t": "2026-05-18", "v": 119.0 },
+              { "t": "2026-05-25", "v": 130.0 },
+              { "t": "2026-06-01", "v": 97.0 },
+              { "t": "2026-06-08", "v": 115.0 },
+              { "t": "2026-06-15", "v": 133.0 },
+              { "t": "2026-06-22", "v": 135.0 },
+              { "t": "2026-06-29", "v": 133.0 },
+              { "t": "2026-07-06", "v": 147.0 },
+              { "t": "2026-07-13", "v": 173.0 },
+              { "t": "2026-07-20", "v": 158.0 },
+              { "t": "2026-07-27", "v": 162.0 },
+              { "t": "2026-08-03", "v": 180.0 },
+              { "t": "2026-08-10", "v": 159.0 },
+              { "t": "2026-08-17", "v": 146.0 },
+              { "t": "2026-08-24", "v": 152.0 },
+              { "t": "2026-08-31", "v": 159.0 },
+              { "t": "2026-09-07", "v": 139.0 },
+              { "t": "2026-09-14", "v": 168.0 },
+              { "t": "2026-09-21", "v": 149.0 },
+              { "t": "2026-09-28", "v": 163.0 },
+              { "t": "2026-10-05", "v": 197.0 },
+              { "t": "2026-10-12", "v": 56.0 },
+              { "t": "2026-10-19", "v": 1.0 },
+              { "t": "2026-10-26", "v": 0.0 },
+              { "t": "2026-11-02", "v": 1.0 },
+              { "t": "2026-11-09", "v": 2.0 },
+              { "t": "2026-11-16", "v": 2.0 },
+              { "t": "2026-11-23", "v": 0.0 },
+              { "t": "2026-11-30", "v": 0.0 },
+              { "t": "2026-12-07", "v": 2.0 },
+              { "t": "2026-12-14", "v": 0.0 },
+              { "t": "2026-12-21", "v": 1.0 }
+            ]
+          },
+          {
+            "label": "viabtc21.sat",
+            "mark": "line",
+            "style": "dashed",
+            "points": [
+              { "t": "2026-05-04", "v": 100.0 },
+              { "t": "2026-05-11", "v": 96.0 },
+              { "t": "2026-05-18", "v": 88.0 },
+              { "t": "2026-05-25", "v": 86.0 },
+              { "t": "2026-06-01", "v": 85.0 },
+              { "t": "2026-06-08", "v": 90.0 },
+              { "t": "2026-06-15", "v": 96.0 },
+              { "t": "2026-06-22", "v": 98.0 },
+              { "t": "2026-06-29", "v": 112.0 },
+              { "t": "2026-07-06", "v": 94.0 },
+              { "t": "2026-07-13", "v": 97.0 },
+              { "t": "2026-07-20", "v": 2.0 },
+              { "t": "2026-07-27", "v": 0.0 },
+              { "t": "2026-08-03", "v": 0.0 },
+              { "t": "2026-08-10", "v": 0.0 },
+              { "t": "2026-08-17", "v": 0.0 },
+              { "t": "2026-08-24", "v": 0.0 },
+              { "t": "2026-08-31", "v": 0.0 },
+              { "t": "2026-09-07", "v": 0.0 },
+              { "t": "2026-09-14", "v": 0.0 },
+              { "t": "2026-09-21", "v": 0.0 },
+              { "t": "2026-09-28", "v": 0.0 },
+              { "t": "2026-10-05", "v": 0.0 },
+              { "t": "2026-10-12", "v": 0.0 },
+              { "t": "2026-10-19", "v": 0.0 },
+              { "t": "2026-10-26", "v": 0.0 },
+              { "t": "2026-11-02", "v": 0.0 },
+              { "t": "2026-11-09", "v": 0.0 },
+              { "t": "2026-11-16", "v": 0.0 },
+              { "t": "2026-11-23", "v": 0.0 },
+              { "t": "2026-11-30", "v": 0.0 },
+              { "t": "2026-12-07", "v": 0.0 },
+              { "t": "2026-12-14", "v": 0.0 },
+              { "t": "2026-12-21", "v": 0.0 }
+            ]
+          }
+        ],
+        "markers": [
+          { "t": "2026-07-20", "label": "viabtc21.sat stops", "detail": "BTC 958,823" },
+          { "t": "2026-10-14", "label": "f2pool.sat stops", "detail": "BTC 971,443" }
+        ],
+        "x_ticks": [
+          "2026-05-04",
+          "2026-07-20",
+          "2026-10-14",
+          "2026-12-21"
+        ],
+        "note": "Completed Monday-start UTC weeks through 2026-12-27 (0 for both accounts on 28–30 Dec); tracks coinbase EXSAT OP_RETURN declarations only. Queried 2026-12-30."
+      }
+    ],
+    "references": [
+      { "id": 1, "label": "exSat Network - Mainnet synchronizers configuration (GitHub)", "url": "https://github.com/exsat-network/configurations/blob/main/src/mainnet-synchronizers.json" },
+      { "id": 2, "label": "ViaBTC Support - Announcement on the Discontinuation of SYS Pool (Jun 29, 2026)", "url": "https://support.viabtc.com/hc/en-us/articles/16560881361551-Announcement-on-the-Discontinuation-of-SYS-Pool" },
+      { "id": 3, "label": "mempool.space - Bitcoin block 958,823", "url": "https://mempool.space/block/958823" },
+      { "id": 4, "label": "ViaBTC Support - Announcement on the Discontinuation of ELA Pool (Aug 4, 2026)", "url": "https://support.viabtc.com/hc/en-us/articles/16982496902159-Announcement-on-the-Discontinuation-of-ELA-Pool" },
+      { "id": 5, "label": "mempool.space - Bitcoin block 971,443", "url": "https://mempool.space/block/971443" }
+    ]
+  },
+  {
+    "slug": "braiins-exits-merge-mining-and-antpool-proxy-2026-06",
+    "title": "Braiins Pool exits all merge mining and ends 31 months of AntPool mixed signals",
+    "category": "pool-exit",
+    "status": "concluded",
+    "observed_at": "2026-06-30",
+    "published_at": "2026-12-30",
+    "affected_sources": [
+      "auxpow:namecoin",
+      "auxpow:rsk",
+      "auxpow:elastos",
+      "auxpow:fractal"
+    ],
+    "summary": "Six days after Foundry USA's exit, Braiins Pool stopped all AuxPoW merge mining after Bitcoin block 956,019 on June 30, 2026—simultaneously ending 1,810 blocks of AntPool mixed relationship signals.",
+    "body": "Starting at Bitcoin height `817,964` (`2023-11-22`, weeks before Braiins Pool's December 12, 2023 switch from score-based payouts to FPPS), canonical Braiins Pool (`/slush/`) blocks began carrying AntPool-associated child-chain reward addresses—routing Namecoin payouts to `nc1q2ml905jv7gx0d8z5f7kl23af0vtrjk4j0llmwr` and Rootstock miner beneficiaries to `0x4e5dabc2...`, consistent with template-similarity research grouping Braiins inside AntPool's proxy-pooling cluster.[^1][^2][^3]\n\nAcross `31` months through height `956,019` (`2026-06-30 03:59:45 UTC`), `1,810` canonical Braiins Pool blocks triggered mixed relationship signals naming both Braiins Pool and AntPool, with `100%` of Braiins blocks in the first half of 2026 merge-mining Namecoin, Rootstock, Elastos, and Fractal.[^4]\n\nAfter `956,019`, both merge mining and AntPool mixed signals ended abruptly: beginning with block `956,102`, Braiins Pool mined `411` consecutive canonical Bitcoin blocks through `2026-12-30` (Bitcoin `982,270`) with `0` AuxPoW child witnesses and `0` mixed signals.[^5] Independent template observation on `mainnet-observer` recorded Braiins diverging from AntPool Stratum templates at height `956,057` on the same day, consistent with Braiins's merge-mining exit coinciding with leaving the shared template pipeline.[^1]",
+    "anchors": [
+      { "kind": "btc-height", "value": "817964", "label": "first Braiins–AntPool mixed signal (Nov 2023)" },
+      { "kind": "btc-height", "value": "956019", "label": "last Braiins merge-mined and mixed-signal block" },
+      { "kind": "btc-height", "value": "956102", "label": "first post-exit Braiins block" },
+      { "kind": "source", "value": "auxpow:namecoin" },
+      { "kind": "source", "value": "auxpow:rsk" },
+      { "kind": "source", "value": "auxpow:elastos" },
+      { "kind": "source", "value": "auxpow:fractal" },
+      { "kind": "pool", "value": "Braiins Pool" },
+      { "kind": "pool", "value": "AntPool" }
+    ],
+    "figures": [
+      {
+        "kind": "series-chart",
+        "caption": "Weekly canonical Braiins Pool Bitcoin blocks versus merge-mined blocks across 2026.",
+        "accessible_summary": "Braiins Pool merge-mined 100% of its canonical Bitcoin blocks (10 to 22 per week) from January through June 29, 2026, then dropped to zero merge-mined blocks and zero mixed signals across 25 consecutive completed weeks through December 27, 2026.",
+        "summary": [
+          { "label": "AntPool-mixed era", "value": "1,810 blocks", "detail": "BTC 817,964 (Nov 2023) to 956,019" },
+          { "label": "Cutover", "value": "30 Jun 2026", "detail": "Last merge-mined block BTC 956,019" },
+          { "label": "Post-exit", "value": "0 / 411", "detail": "AuxPoW & mixed signals through 30 Dec" }
+        ],
+        "y_label": "canonical Braiins blocks / week",
+        "y_min": 0.0,
+        "y_max": 44.0,
+        "series": [
+          {
+            "label": "Braiins canonical BTC blocks",
+            "mark": "line",
+            "style": "solid",
+            "points": [
+              { "t": "2026-01-05", "v": 21.0 },
+              { "t": "2026-01-12", "v": 11.0 },
+              { "t": "2026-01-19", "v": 20.0 },
+              { "t": "2026-01-26", "v": 10.0 },
+              { "t": "2026-02-02", "v": 15.0 },
+              { "t": "2026-02-09", "v": 17.0 },
+              { "t": "2026-02-16", "v": 11.0 },
+              { "t": "2026-02-23", "v": 21.0 },
+              { "t": "2026-03-02", "v": 16.0 },
+              { "t": "2026-03-09", "v": 10.0 },
+              { "t": "2026-03-16", "v": 18.0 },
+              { "t": "2026-03-23", "v": 11.0 },
+              { "t": "2026-03-30", "v": 15.0 },
+              { "t": "2026-04-06", "v": 13.0 },
+              { "t": "2026-04-13", "v": 17.0 },
+              { "t": "2026-04-20", "v": 11.0 },
+              { "t": "2026-04-27", "v": 12.0 },
+              { "t": "2026-05-04", "v": 12.0 },
+              { "t": "2026-05-11", "v": 19.0 },
+              { "t": "2026-05-18", "v": 16.0 },
+              { "t": "2026-05-25", "v": 13.0 },
+              { "t": "2026-06-01", "v": 11.0 },
+              { "t": "2026-06-08", "v": 13.0 },
+              { "t": "2026-06-15", "v": 20.0 },
+              { "t": "2026-06-22", "v": 22.0 },
+              { "t": "2026-06-29", "v": 24.0 },
+              { "t": "2026-07-06", "v": 14.0 },
+              { "t": "2026-07-13", "v": 14.0 },
+              { "t": "2026-07-20", "v": 7.0 },
+              { "t": "2026-07-27", "v": 19.0 },
+              { "t": "2026-08-03", "v": 20.0 },
+              { "t": "2026-08-10", "v": 25.0 },
+              { "t": "2026-08-17", "v": 17.0 },
+              { "t": "2026-08-24", "v": 14.0 },
+              { "t": "2026-08-31", "v": 11.0 },
+              { "t": "2026-09-07", "v": 22.0 },
+              { "t": "2026-09-14", "v": 15.0 },
+              { "t": "2026-09-21", "v": 13.0 },
+              { "t": "2026-09-28", "v": 12.0 },
+              { "t": "2026-10-05", "v": 16.0 },
+              { "t": "2026-10-12", "v": 16.0 },
+              { "t": "2026-10-19", "v": 19.0 },
+              { "t": "2026-10-26", "v": 18.0 },
+              { "t": "2026-11-02", "v": 14.0 },
+              { "t": "2026-11-09", "v": 20.0 },
+              { "t": "2026-11-16", "v": 17.0 },
+              { "t": "2026-11-23", "v": 8.0 },
+              { "t": "2026-11-30", "v": 10.0 },
+              { "t": "2026-12-07", "v": 19.0 },
+              { "t": "2026-12-14", "v": 16.0 },
+              { "t": "2026-12-21", "v": 16.0 }
+            ]
+          },
+          {
+            "label": "Braiins merge-mined blocks",
+            "mark": "line",
+            "style": "dashed",
+            "points": [
+              { "t": "2026-01-05", "v": 21.0 },
+              { "t": "2026-01-12", "v": 11.0 },
+              { "t": "2026-01-19", "v": 20.0 },
+              { "t": "2026-01-26", "v": 10.0 },
+              { "t": "2026-02-02", "v": 15.0 },
+              { "t": "2026-02-09", "v": 17.0 },
+              { "t": "2026-02-16", "v": 11.0 },
+              { "t": "2026-02-23", "v": 21.0 },
+              { "t": "2026-03-02", "v": 16.0 },
+              { "t": "2026-03-09", "v": 10.0 },
+              { "t": "2026-03-16", "v": 18.0 },
+              { "t": "2026-03-23", "v": 11.0 },
+              { "t": "2026-03-30", "v": 15.0 },
+              { "t": "2026-04-06", "v": 13.0 },
+              { "t": "2026-04-13", "v": 17.0 },
+              { "t": "2026-04-20", "v": 11.0 },
+              { "t": "2026-04-27", "v": 12.0 },
+              { "t": "2026-05-04", "v": 12.0 },
+              { "t": "2026-05-11", "v": 19.0 },
+              { "t": "2026-05-18", "v": 16.0 },
+              { "t": "2026-05-25", "v": 13.0 },
+              { "t": "2026-06-01", "v": 11.0 },
+              { "t": "2026-06-08", "v": 13.0 },
+              { "t": "2026-06-15", "v": 20.0 },
+              { "t": "2026-06-22", "v": 22.0 },
+              { "t": "2026-06-29", "v": 6.0 },
+              { "t": "2026-07-06", "v": 0.0 },
+              { "t": "2026-07-13", "v": 0.0 },
+              { "t": "2026-07-20", "v": 0.0 },
+              { "t": "2026-07-27", "v": 0.0 },
+              { "t": "2026-08-03", "v": 0.0 },
+              { "t": "2026-08-10", "v": 0.0 },
+              { "t": "2026-08-17", "v": 0.0 },
+              { "t": "2026-08-24", "v": 0.0 },
+              { "t": "2026-08-31", "v": 0.0 },
+              { "t": "2026-09-07", "v": 0.0 },
+              { "t": "2026-09-14", "v": 0.0 },
+              { "t": "2026-09-21", "v": 0.0 },
+              { "t": "2026-09-28", "v": 0.0 },
+              { "t": "2026-10-05", "v": 0.0 },
+              { "t": "2026-10-12", "v": 0.0 },
+              { "t": "2026-10-19", "v": 0.0 },
+              { "t": "2026-10-26", "v": 0.0 },
+              { "t": "2026-11-02", "v": 0.0 },
+              { "t": "2026-11-09", "v": 0.0 },
+              { "t": "2026-11-16", "v": 0.0 },
+              { "t": "2026-11-23", "v": 0.0 },
+              { "t": "2026-11-30", "v": 0.0 },
+              { "t": "2026-12-07", "v": 0.0 },
+              { "t": "2026-12-14", "v": 0.0 },
+              { "t": "2026-12-21", "v": 0.0 }
+            ]
+          }
+        ],
+        "markers": [
+          { "t": "2026-06-30", "label": "Cutover", "detail": "BTC 956,019 · 30 Jun" }
+        ],
+        "bands": [
+          { "from": "2026-06-30", "to": "2026-12-21", "label": "0 AuxPoW · 0 mixed", "detail": "25+ weeks post-exit" }
+        ],
+        "x_ticks": [
+          "2026-01-05",
+          "2026-04-06",
+          "2026-06-30",
+          "2026-09-28",
+          "2026-12-21"
+        ],
+        "note": "Completed Monday-start UTC weeks through 2026-12-27; 1 additional Braiins block on 28–30 Dec also carried 0 AuxPoW proofs. Mixed signals record associations, not proof of template authorship. Queried 2026-12-30."
+      }
+    ],
+    "references": [
+      { "id": 1, "label": "0xB10C/mainnet-observer #186 - Braiins template divergence around height 956,057", "url": "https://github.com/0xB10C/mainnet-observer/issues/186" },
+      { "id": 2, "label": "b10c.me - Block Template Similarity Among Bitcoin Mining Pools", "url": "https://b10c.me/observations/12-template-similarity/" },
+      { "id": 3, "label": "Braiins Blog - Goodbye Luck, Hello Consistency (FPPS switch, Dec 2023)", "url": "https://braiins.com/blog/goodbye-luck-hello-consistency-big-news-from-braiins-pool" },
+      { "id": 4, "label": "mempool.space - Canonical Bitcoin block 956,019", "url": "https://mempool.space/block/956019" },
+      { "id": 5, "label": "mempool.space - Canonical Bitcoin block 956,102", "url": "https://mempool.space/block/956102" }
+    ]
+  },
+  {
+    "slug": "foundry-core-dao-exit-and-48h-reactivation-2026-08",
+    "title": "Foundry USA drops Core DAO on block 955,218, then runs a 48-hour August burst",
+    "category": "pool-exit",
+    "status": "concluded",
+    "observed_at": "2026-06-24",
+    "observed_until": "2026-08-27",
+    "published_at": "2026-12-30",
+    "affected_sources": [
+      "live-chaintip:bitcoin:core",
+      "auxpow:rsk",
+      "auxpow:fractal"
+    ],
+    "summary": "Foundry USA ended 20 months of Core DAO coinbase declarations on Bitcoin block 955,218—the exact same block it exited RSK and Fractal—remained dark for 62 days, briefly reactivated CORE across 65 blocks over 48 hours (47h 59m 53s by header timestamps) on August 25–27, and has emitted zero since.",
+    "body": "Beginning at Bitcoin height `866,893` (`2024-10-22 20:48:48 UTC`), Foundry USA included valid Core DAO (`CORE`) `OP_RETURN` delegation outputs in `26,697` canonical Bitcoin blocks across three associated reward addresses (`0x6c51d0a1...`, `0x2e50087f...`, and `0xe6d18fda...`).[^1][^2]\n\nBitcoin block `955,218` (`2026-06-24 19:54:41 UTC`) was not only Foundry's final merge-mined parent on RSK and Fractal, but also its last regular Core DAO declaration—a simultaneous three-protocol cutover across roughly a quarter of Bitcoin's hashrate.[^3] In the week of June 22 (`274` canonical Foundry blocks), `118` blocks fell at or before `955,218` (`117` carrying `CORE`; block `955,217` seven minutes earlier carried none of `CORE`, RSK, or Fractal) and `156` fell after it. Over the next `62` days (`955,219` to `964,023`), Foundry mined `2,235` canonical Bitcoin blocks with `0` `CORE` declarations and `0` AuxPoW parents.\n\nAt height `964,024` (`2026-08-25 16:10:58 UTC`), Foundry abruptly re-enabled `CORE` declarations on `100%` of its blocks for `47` hours `59` minutes `53` seconds by header timestamps—`65` of `65` canonical blocks through height `964,319` (`2026-08-27 16:10:51 UTC`)—without re-enabling RSK or Fractal.[^4][^5] Across `4,536` subsequent canonical Foundry blocks from `964,320` through `2026-12-30` (Bitcoin `982,270`, bringing post-`955,218` total Foundry output to `6,836` blocks), `CORE` declarations have remained at zero. No public notice accompanied either cutoff or the August burst, which is consistent with a time-boxed test or configuration rollback; per the monitor's protocol-account rules, a coinbase declaration identifies a declared reward address rather than proving account control or relayer crediting.",
+    "anchors": [
+      { "kind": "btc-height", "value": "866893", "label": "first Foundry CORE declaration" },
+      { "kind": "btc-height", "value": "955218", "label": "simultaneous RSK, Fractal, and CORE cutoff" },
+      { "kind": "btc-height", "value": "964024", "label": "start of 48-hour CORE reactivation" },
+      { "kind": "btc-height", "value": "964319", "label": "end of 48-hour CORE reactivation (65/65 blocks)" },
+      { "kind": "source", "value": "live-chaintip:bitcoin:core" },
+      { "kind": "source", "value": "auxpow:rsk" },
+      { "kind": "source", "value": "auxpow:fractal" },
+      { "kind": "pool", "value": "Foundry USA" }
+    ],
+    "figures": [
+      {
+        "kind": "series-chart",
+        "caption": "Weekly canonical Bitcoin blocks carrying the Foundry USA Pool coinbase tag versus those carrying valid CORE coinbase declarations.",
+        "accessible_summary": "Foundry USA declared CORE on virtually 100% of its canonical coinbase-tagged Bitcoin blocks (222 to 335 per week in April–June 2026) until block 955,218 on June 24, 2026, dropped to zero for eight full weeks, spiked to 65 blocks during the August 25–27 48-hour burst, and remained at zero through December 2026.",
+        "summary": [
+          { "label": "Triple cutoff", "value": "BTC 955,218", "detail": "RSK, Fractal, and CORE cut on 24 Jun" },
+          { "label": "August burst", "value": "65 / 65", "detail": "47h 59m 53s CORE-only window (25–27 Aug)" },
+          { "label": "Post-burst silence", "value": "0 / 4,536", "detail": "Foundry blocks through 30 Dec 2026" }
+        ],
+        "y_label": "canonical Foundry blocks / week",
+        "y_min": 0.0,
+        "series": [
+          {
+            "label": "Foundry coinbase-tagged BTC blocks",
+            "mark": "line",
+            "style": "solid",
+            "points": [
+              { "t": "2026-04-06", "v": 271.0 },
+              { "t": "2026-04-13", "v": 322.0 },
+              { "t": "2026-04-20", "v": 264.0 },
+              { "t": "2026-04-27", "v": 320.0 },
+              { "t": "2026-05-04", "v": 335.0 },
+              { "t": "2026-05-11", "v": 313.0 },
+              { "t": "2026-05-18", "v": 308.0 },
+              { "t": "2026-05-25", "v": 295.0 },
+              { "t": "2026-06-01", "v": 233.0 },
+              { "t": "2026-06-08", "v": 222.0 },
+              { "t": "2026-06-15", "v": 266.0 },
+              { "t": "2026-06-22", "v": 274.0 },
+              { "t": "2026-06-29", "v": 233.0 },
+              { "t": "2026-07-06", "v": 247.0 },
+              { "t": "2026-07-13", "v": 297.0 },
+              { "t": "2026-07-20", "v": 246.0 },
+              { "t": "2026-07-27", "v": 271.0 },
+              { "t": "2026-08-03", "v": 246.0 },
+              { "t": "2026-08-10", "v": 236.0 },
+              { "t": "2026-08-17", "v": 242.0 },
+              { "t": "2026-08-24", "v": 259.0 },
+              { "t": "2026-08-31", "v": 274.0 },
+              { "t": "2026-09-07", "v": 261.0 },
+              { "t": "2026-09-14", "v": 259.0 },
+              { "t": "2026-09-21", "v": 240.0 },
+              { "t": "2026-09-28", "v": 272.0 },
+              { "t": "2026-10-05", "v": 287.0 },
+              { "t": "2026-10-12", "v": 253.0 },
+              { "t": "2026-10-19", "v": 294.0 },
+              { "t": "2026-10-26", "v": 276.0 },
+              { "t": "2026-11-02", "v": 228.0 },
+              { "t": "2026-11-09", "v": 229.0 },
+              { "t": "2026-11-16", "v": 258.0 },
+              { "t": "2026-11-23", "v": 263.0 },
+              { "t": "2026-11-30", "v": 201.0 },
+              { "t": "2026-12-07", "v": 242.0 },
+              { "t": "2026-12-14", "v": 235.0 },
+              { "t": "2026-12-21", "v": 236.0 }
+            ]
+          },
+          {
+            "label": "Valid CORE declarations",
+            "mark": "line",
+            "style": "dashed",
+            "points": [
+              { "t": "2026-04-06", "v": 271.0 },
+              { "t": "2026-04-13", "v": 322.0 },
+              { "t": "2026-04-20", "v": 264.0 },
+              { "t": "2026-04-27", "v": 320.0 },
+              { "t": "2026-05-04", "v": 335.0 },
+              { "t": "2026-05-11", "v": 313.0 },
+              { "t": "2026-05-18", "v": 308.0 },
+              { "t": "2026-05-25", "v": 295.0 },
+              { "t": "2026-06-01", "v": 233.0 },
+              { "t": "2026-06-08", "v": 222.0 },
+              { "t": "2026-06-15", "v": 266.0 },
+              { "t": "2026-06-22", "v": 117.0 },
+              { "t": "2026-06-29", "v": 0.0 },
+              { "t": "2026-07-06", "v": 0.0 },
+              { "t": "2026-07-13", "v": 0.0 },
+              { "t": "2026-07-20", "v": 0.0 },
+              { "t": "2026-07-27", "v": 0.0 },
+              { "t": "2026-08-03", "v": 0.0 },
+              { "t": "2026-08-10", "v": 0.0 },
+              { "t": "2026-08-17", "v": 0.0 },
+              { "t": "2026-08-24", "v": 65.0 },
+              { "t": "2026-08-31", "v": 0.0 },
+              { "t": "2026-09-07", "v": 0.0 },
+              { "t": "2026-09-14", "v": 0.0 },
+              { "t": "2026-09-21", "v": 0.0 },
+              { "t": "2026-09-28", "v": 0.0 },
+              { "t": "2026-10-05", "v": 0.0 },
+              { "t": "2026-10-12", "v": 0.0 },
+              { "t": "2026-10-19", "v": 0.0 },
+              { "t": "2026-10-26", "v": 0.0 },
+              { "t": "2026-11-02", "v": 0.0 },
+              { "t": "2026-11-09", "v": 0.0 },
+              { "t": "2026-11-16", "v": 0.0 },
+              { "t": "2026-11-23", "v": 0.0 },
+              { "t": "2026-11-30", "v": 0.0 },
+              { "t": "2026-12-07", "v": 0.0 },
+              { "t": "2026-12-14", "v": 0.0 },
+              { "t": "2026-12-21", "v": 0.0 }
+            ]
+          }
+        ],
+        "markers": [
+          { "t": "2026-06-24", "label": "Cutoff", "detail": "BTC 955,218" },
+          { "t": "2026-08-25", "label": "48h burst", "detail": "65/65 blocks" }
+        ],
+        "x_ticks": [
+          "2026-04-06",
+          "2026-06-24",
+          "2026-08-25",
+          "2026-11-02",
+          "2026-12-21"
+        ],
+        "note": "Completed Monday-start UTC weeks through 2026-12-27; counts all canonical Bitcoin blocks carrying the Foundry USA Pool coinbase tag (same unit as the 26,697 total and the RSK/Fractal exit chart). In week 2026-06-22, 118 blocks preceded or equalled 955,218 (117 with CORE; 955,217 had none) and 156 followed it, plus 95 blocks on 28–30 Dec (156 + 6,585 + 95 = 6,836 post-cutoff blocks). Queried 2026-12-30."
+      }
+    ],
+    "references": [
+      { "id": 1, "label": "Core DAO Docs - Satoshi Plus Delegated Proof of Work (DPoW)", "url": "https://docs.coredao.org/docs/Learn/core-concepts/satoshi-plus-consensus/DPoW" },
+      { "id": 2, "label": "mempool.space - Canonical Bitcoin block 866,893", "url": "https://mempool.space/block/866893" },
+      { "id": 3, "label": "mempool.space - Canonical Bitcoin block 955,218", "url": "https://mempool.space/block/955218" },
+      { "id": 4, "label": "mempool.space - Canonical Bitcoin block 964,024", "url": "https://mempool.space/block/964024" },
+      { "id": 5, "label": "mempool.space - Canonical Bitcoin block 964,319", "url": "https://mempool.space/block/964319" }
     ]
   },
   {
@@ -90,7 +651,7 @@ export const FINDINGS = [
       "auxpow:fractal"
     ],
     "summary": "Foundry USA ceased merge-mining both RSK and Fractal simultaneously after Bitcoin block 955,218 on 2026-06-24 19:54:41 UTC.",
-    "body": "Block `955,218` is Foundry's final merge-mined parent on both chains—a single-cut operational shutdown rather than a gradual wind-down.[^2]\n\nBefore exiting, Foundry contributed roughly a quarter of each chain's attributed parents, matching its Bitcoin network share; both chains continue at normal rates on the remaining pools.\n\nNo public announcement accompanied the exit; Rootstock's Q1 2026 report still listed Foundry as a top contributor.[^1]",
+    "body": "Block `955,218` is Foundry USA's final merge-mined parent on both RSK and Fractal—a simultaneous cutover rather than a gradual wind-down—and also ended Foundry's continuous Core DAO coinbase declarations on the exact same block.[^1] Across the final `12` weekly bins (April 6 through June 24, 2026) of canonical Bitcoin blocks carrying the `Foundry USA Pool` coinbase tag, RSK (`94%`–`98%`), Fractal (`64%`–`75%`), and Core DAO (`99%`–`100%`, with `955,217` carrying none of the three seven minutes before `955,218`) held steady weekly coverage before dropping to zero together after `955,218`.\n\nBefore exiting, Foundry contributed roughly a quarter of each chain's attributed parents, matching its Bitcoin network share; both chains continue at normal rates on the remaining pools. Across `6,836` subsequent canonical Foundry Bitcoin blocks through `2026-12-30` (Bitcoin `982,270`), Foundry has contributed `0` RSK or Fractal parents.\n\nNo public announcement accompanied the exit; Rootstock's Q1 2026 report still listed Foundry as a top contributor.[^2] (Updated `2026-12-30` to extend post-exit coverage and align both chains to `Foundry USA Pool` coinbase-tagged canonical Bitcoin parents.)",
     "anchors": [
       { "kind": "btc-height", "value": "955218", "label": "last Foundry merge-mined parent" },
       { "kind": "source", "value": "auxpow:rsk" },
@@ -100,14 +661,14 @@ export const FINDINGS = [
     "figures": [
       {
         "kind": "series-chart",
-        "caption": "Weekly Foundry-attributed merge-mined parents for RSK and Fractal across the full paired window.",
-        "accessible_summary": "Foundry contributed hundreds of RSK and Fractal parents per week from April 2025 until dropping to zero on both chains after Bitcoin block 955,218 on June 24, 2026.",
+        "caption": "Weekly canonical Bitcoin blocks carrying the Foundry USA Pool coinbase tag with RSK and Fractal AuxPoW evidence.",
+        "accessible_summary": "Foundry USA contributed 213 to 348 RSK parents and 148 to 279 Fractal parents per full week across canonical Foundry coinbase-tagged Bitcoin blocks from April 2025 until both chains dropped to zero after Bitcoin block 955,218 on June 24, 2026.",
         "summary": [
           { "label": "Paired window", "value": "14 months", "detail": "Apr 2025 to 24 Jun 2026" },
           { "label": "Last parent", "value": "BTC 955,218", "detail": "24 Jun 2026 19:54:41 UTC" },
-          { "label": "After exit", "value": "0", "detail": "Both chains through 29 Jul" }
+          { "label": "After exit", "value": "0", "detail": "Both chains through 30 Dec (6,836 blocks)" }
         ],
-        "y_label": "attributed parents / week",
+        "y_label": "Foundry coinbase parents / week",
         "y_min": 0.0,
         "series": [
           {
@@ -115,64 +676,64 @@ export const FINDINGS = [
             "mark": "line",
             "style": "solid",
             "points": [
-              { "t": "2025-04-21", "v": 284.0 },
+              { "t": "2025-04-21", "v": 282.0 },
               { "t": "2025-04-28", "v": 323.0 },
               { "t": "2025-05-05", "v": 301.0 },
               { "t": "2025-05-12", "v": 266.0 },
               { "t": "2025-05-19", "v": 287.0 },
               { "t": "2025-05-26", "v": 313.0 },
-              { "t": "2025-06-02", "v": 280.0 },
-              { "t": "2025-06-09", "v": 321.0 },
-              { "t": "2025-06-16", "v": 281.0 },
-              { "t": "2025-06-23", "v": 267.0 },
+              { "t": "2025-06-02", "v": 279.0 },
+              { "t": "2025-06-09", "v": 320.0 },
+              { "t": "2025-06-16", "v": 280.0 },
+              { "t": "2025-06-23", "v": 266.0 },
               { "t": "2025-06-30", "v": 328.0 },
               { "t": "2025-07-07", "v": 303.0 },
               { "t": "2025-07-14", "v": 272.0 },
-              { "t": "2025-07-21", "v": 270.0 },
+              { "t": "2025-07-21", "v": 269.0 },
               { "t": "2025-07-28", "v": 291.0 },
               { "t": "2025-08-04", "v": 257.0 },
               { "t": "2025-08-11", "v": 298.0 },
               { "t": "2025-08-18", "v": 327.0 },
               { "t": "2025-08-25", "v": 271.0 },
               { "t": "2025-09-01", "v": 284.0 },
-              { "t": "2025-09-08", "v": 311.0 },
+              { "t": "2025-09-08", "v": 291.0 },
               { "t": "2025-09-15", "v": 308.0 },
               { "t": "2025-09-22", "v": 292.0 },
               { "t": "2025-09-29", "v": 281.0 },
-              { "t": "2025-10-06", "v": 260.0 },
-              { "t": "2025-10-13", "v": 310.0 },
-              { "t": "2025-10-20", "v": 325.0 },
-              { "t": "2025-10-27", "v": 283.0 },
+              { "t": "2025-10-06", "v": 259.0 },
+              { "t": "2025-10-13", "v": 309.0 },
+              { "t": "2025-10-20", "v": 322.0 },
+              { "t": "2025-10-27", "v": 282.0 },
               { "t": "2025-11-03", "v": 245.0 },
               { "t": "2025-11-10", "v": 304.0 },
               { "t": "2025-11-17", "v": 246.0 },
-              { "t": "2025-11-24", "v": 280.0 },
+              { "t": "2025-11-24", "v": 279.0 },
               { "t": "2025-12-01", "v": 240.0 },
-              { "t": "2025-12-08", "v": 260.0 },
+              { "t": "2025-12-08", "v": 259.0 },
               { "t": "2025-12-15", "v": 252.0 },
-              { "t": "2025-12-22", "v": 295.0 },
-              { "t": "2025-12-29", "v": 285.0 },
+              { "t": "2025-12-22", "v": 294.0 },
+              { "t": "2025-12-29", "v": 284.0 },
               { "t": "2026-01-05", "v": 297.0 },
-              { "t": "2026-01-12", "v": 291.0 },
+              { "t": "2026-01-12", "v": 290.0 },
               { "t": "2026-01-19", "v": 254.0 },
-              { "t": "2026-01-26", "v": 238.0 },
-              { "t": "2026-02-02", "v": 286.0 },
-              { "t": "2026-02-09", "v": 349.0 },
-              { "t": "2026-02-16", "v": 335.0 },
+              { "t": "2026-01-26", "v": 237.0 },
+              { "t": "2026-02-02", "v": 285.0 },
+              { "t": "2026-02-09", "v": 348.0 },
+              { "t": "2026-02-16", "v": 334.0 },
               { "t": "2026-02-23", "v": 284.0 },
-              { "t": "2026-03-02", "v": 295.0 },
+              { "t": "2026-03-02", "v": 294.0 },
               { "t": "2026-03-09", "v": 310.0 },
-              { "t": "2026-03-16", "v": 317.0 },
+              { "t": "2026-03-16", "v": 316.0 },
               { "t": "2026-03-23", "v": 338.0 },
               { "t": "2026-03-30", "v": 311.0 },
               { "t": "2026-04-06", "v": 266.0 },
-              { "t": "2026-04-13", "v": 309.0 },
-              { "t": "2026-04-20", "v": 256.0 },
+              { "t": "2026-04-13", "v": 307.0 },
+              { "t": "2026-04-20", "v": 255.0 },
               { "t": "2026-04-27", "v": 310.0 },
-              { "t": "2026-05-04", "v": 324.0 },
-              { "t": "2026-05-11", "v": 308.0 },
+              { "t": "2026-05-04", "v": 323.0 },
+              { "t": "2026-05-11", "v": 307.0 },
               { "t": "2026-05-18", "v": 298.0 },
-              { "t": "2026-05-25", "v": 280.0 },
+              { "t": "2026-05-25", "v": 279.0 },
               { "t": "2026-06-01", "v": 223.0 },
               { "t": "2026-06-08", "v": 213.0 },
               { "t": "2026-06-15", "v": 256.0 },
@@ -181,7 +742,28 @@ export const FINDINGS = [
               { "t": "2026-07-06", "v": 0.0 },
               { "t": "2026-07-13", "v": 0.0 },
               { "t": "2026-07-20", "v": 0.0 },
-              { "t": "2026-07-27", "v": 0.0 }
+              { "t": "2026-07-27", "v": 0.0 },
+              { "t": "2026-08-03", "v": 0.0 },
+              { "t": "2026-08-10", "v": 0.0 },
+              { "t": "2026-08-17", "v": 0.0 },
+              { "t": "2026-08-24", "v": 0.0 },
+              { "t": "2026-08-31", "v": 0.0 },
+              { "t": "2026-09-07", "v": 0.0 },
+              { "t": "2026-09-14", "v": 0.0 },
+              { "t": "2026-09-21", "v": 0.0 },
+              { "t": "2026-09-28", "v": 0.0 },
+              { "t": "2026-10-05", "v": 0.0 },
+              { "t": "2026-10-12", "v": 0.0 },
+              { "t": "2026-10-19", "v": 0.0 },
+              { "t": "2026-10-26", "v": 0.0 },
+              { "t": "2026-11-02", "v": 0.0 },
+              { "t": "2026-11-09", "v": 0.0 },
+              { "t": "2026-11-16", "v": 0.0 },
+              { "t": "2026-11-23", "v": 0.0 },
+              { "t": "2026-11-30", "v": 0.0 },
+              { "t": "2026-12-07", "v": 0.0 },
+              { "t": "2026-12-14", "v": 0.0 },
+              { "t": "2026-12-21", "v": 0.0 }
             ]
           },
           {
@@ -196,20 +778,20 @@ export const FINDINGS = [
               { "t": "2025-05-19", "v": 197.0 },
               { "t": "2025-05-26", "v": 224.0 },
               { "t": "2025-06-02", "v": 184.0 },
-              { "t": "2025-06-09", "v": 222.0 },
+              { "t": "2025-06-09", "v": 221.0 },
               { "t": "2025-06-16", "v": 207.0 },
-              { "t": "2025-06-23", "v": 194.0 },
+              { "t": "2025-06-23", "v": 193.0 },
               { "t": "2025-06-30", "v": 254.0 },
               { "t": "2025-07-07", "v": 214.0 },
               { "t": "2025-07-14", "v": 204.0 },
-              { "t": "2025-07-21", "v": 208.0 },
+              { "t": "2025-07-21", "v": 207.0 },
               { "t": "2025-07-28", "v": 279.0 },
               { "t": "2025-08-04", "v": 190.0 },
               { "t": "2025-08-11", "v": 202.0 },
               { "t": "2025-08-18", "v": 213.0 },
               { "t": "2025-08-25", "v": 185.0 },
               { "t": "2025-09-01", "v": 198.0 },
-              { "t": "2025-09-08", "v": 211.0 },
+              { "t": "2025-09-08", "v": 198.0 },
               { "t": "2025-09-15", "v": 201.0 },
               { "t": "2025-09-22", "v": 201.0 },
               { "t": "2025-09-29", "v": 193.0 },
@@ -243,7 +825,7 @@ export const FINDINGS = [
               { "t": "2026-04-13", "v": 222.0 },
               { "t": "2026-04-20", "v": 175.0 },
               { "t": "2026-04-27", "v": 241.0 },
-              { "t": "2026-05-04", "v": 224.0 },
+              { "t": "2026-05-04", "v": 223.0 },
               { "t": "2026-05-11", "v": 209.0 },
               { "t": "2026-05-18", "v": 203.0 },
               { "t": "2026-05-25", "v": 198.0 },
@@ -255,7 +837,28 @@ export const FINDINGS = [
               { "t": "2026-07-06", "v": 0.0 },
               { "t": "2026-07-13", "v": 0.0 },
               { "t": "2026-07-20", "v": 0.0 },
-              { "t": "2026-07-27", "v": 0.0 }
+              { "t": "2026-07-27", "v": 0.0 },
+              { "t": "2026-08-03", "v": 0.0 },
+              { "t": "2026-08-10", "v": 0.0 },
+              { "t": "2026-08-17", "v": 0.0 },
+              { "t": "2026-08-24", "v": 0.0 },
+              { "t": "2026-08-31", "v": 0.0 },
+              { "t": "2026-09-07", "v": 0.0 },
+              { "t": "2026-09-14", "v": 0.0 },
+              { "t": "2026-09-21", "v": 0.0 },
+              { "t": "2026-09-28", "v": 0.0 },
+              { "t": "2026-10-05", "v": 0.0 },
+              { "t": "2026-10-12", "v": 0.0 },
+              { "t": "2026-10-19", "v": 0.0 },
+              { "t": "2026-10-26", "v": 0.0 },
+              { "t": "2026-11-02", "v": 0.0 },
+              { "t": "2026-11-09", "v": 0.0 },
+              { "t": "2026-11-16", "v": 0.0 },
+              { "t": "2026-11-23", "v": 0.0 },
+              { "t": "2026-11-30", "v": 0.0 },
+              { "t": "2026-12-07", "v": 0.0 },
+              { "t": "2026-12-14", "v": 0.0 },
+              { "t": "2026-12-21", "v": 0.0 }
             ]
           }
         ],
@@ -263,55 +866,59 @@ export const FINDINGS = [
           { "t": "2026-06-24", "label": "Last shared parent", "detail": "BTC 955,218 · 24 Jun 2026" }
         ],
         "bands": [
-          { "from": "2026-06-24", "to": "2026-07-27", "label": "0 since 24 Jun", "detail": "No attributed parents" }
+          { "from": "2026-06-24", "to": "2026-12-21", "label": "0 since 24 Jun", "detail": "6 months · 6,836 Foundry blocks" }
         ],
         "x_ticks": [
           "2025-04-21",
-          "2025-07-07",
-          "2025-10-06",
-          "2026-01-05",
+          "2025-08-18",
+          "2025-12-15",
           "2026-04-06",
-          "2026-07-27"
+          "2026-06-24",
+          "2026-12-21"
         ],
-        "note": "Monday-start weeks; RSK uses child miner address, Fractal uses parent coinbase attribution. Queried 2026-07-29."
+        "note": "Completed Monday-start UTC weeks through 2026-12-27 (0 on both chains through 2026-12-30); both series count distinct canonical Bitcoin blocks carrying the Foundry USA Pool coinbase tag. Queried 2026-12-30."
       }
     ],
     "references": [
-      { "id": 1, "label": "Rootstock - Merged Mining Insights Report Q1 2026", "url": "https://rootstock.io/blog/rootstock-x-bitcoin-merged-mining-insights-report-q1-2026/" },
-      { "id": 2, "label": "mempool.space - Bitcoin block 955,218", "url": "https://mempool.space/block/955218" }
+      { "id": 1, "label": "mempool.space - Canonical Bitcoin block 955,218", "url": "https://mempool.space/block/955218" },
+      { "id": 2, "label": "Rootstock - Merged Mining Insights Report Q1 2026", "url": "https://rootstock.io/blog/rootstock-x-bitcoin-merged-mining-insights-report-q1-2026/" }
     ]
   },
   {
     "slug": "hathor-hashrate-collapse-2026-06",
-    "title": "Hathor merge-mining hashrate collapses ~3,500x",
+    "title": "Hathor merge-mining hashrate collapses ~3,500x for five months before rebounding",
     "category": "hashrate-shift",
-    "status": "monitoring",
+    "status": "concluded",
     "observed_at": "2026-06-10",
+    "observed_until": "2026-11-18",
     "published_at": "2026-07-29",
     "affected_sources": [
       "auxpow:hathor"
     ],
-    "summary": "Hathor's chain difficulty fell ~3,500-fold within two days of 2026-06-10, leaving only a residual F2Pool hashrate slice unlikely to clear Bitcoin's target.",
-    "body": "Starting June 10 between 12:00 and 14:30 UTC, Hathor block weight (log2 difficulty) dropped from ~68.7 to a 56.9 floor over two days (~11.8 bits less work per block).[^1]\n\nF2Pool still merge-mines Hathor with `/F2Pool/` coinbases on live Bitcoin templates, but at the residual ~5–7 PH/s a Bitcoin-difficulty parent is expected roughly once every few years vs ~40/month pre-collapse.[^2]\n\nThe source's stale badge reflects this hashrate drop rather than a monitor fault; the last Bitcoin-difficulty parent (Hathor `6,631,349`, Bitcoin `953,043`) landed ~10 hours before the collapse.",
+    "summary": "Hathor's chain difficulty fell ~3,500-fold on June 10–12, 2026 and sat near a 56.9 block-weight floor for five months before snapping back to ~69 on November 17, restoring F2Pool Bitcoin-difficulty parents.",
+    "body": "Starting June 10, 2026 between `12:00` and `14:30 UTC`, Hathor block weight (`log2` difficulty) dropped from `~68.7` to a `56.91` floor over two days (`~11.8` bits less work per block), leaving only a residual F2Pool hashrate slice unable to clear Bitcoin's target routinely after Hathor `6,631,349` (Bitcoin `953,043`).[^1][^2]\n\nBlock weight stayed pinned at `56.91` through late October (briefly lifting to `59.49` on October 30 and `57–58` in early November) with zero Bitcoin-difficulty parents for over five months until a single residual-era F2Pool hit at Hathor `7,574,461` (Bitcoin `975,920`, `2026-11-15 06:57:15 UTC`).[^3]\n\nTwo days later on November 17 (`~14:00 UTC`), Hathor block weight surged back from `57.29` (`7,600,200`) to `68.86` (`7,602,000`) in under `12` hours and held `68.8–69.9` through December 30—slightly above its pre-collapse level.[^1] Continuous Bitcoin-difficulty parents resumed at Hathor `7,601,886` (Bitcoin `976,350`, `2026-11-18 00:29:10 UTC`),[^4] adding `134` post-recovery F2Pool blocks (`135` total post-collapse including November 15) through December 30 (`~21` per full week, more than double the pre-collapse `~40/month` pace), all paying an unmapped Hathor reward address (`H9vseAaq1up5xQDQQK7PZvziGuxj5X46fT`).[^5] (Updated `2026-12-30` to document the November 17 recovery and conclude the finding.)",
     "anchors": [
-      { "kind": "btc-height", "value": "953043", "label": "last parent's Bitcoin block" },
-      { "kind": "child-height", "value": "6631349", "label": "last Hathor parent" },
+      { "kind": "btc-height", "value": "953043", "label": "last pre-collapse Bitcoin parent" },
+      { "kind": "child-height", "value": "6631349", "label": "last pre-collapse Hathor parent" },
+      { "kind": "btc-height", "value": "975920", "label": "isolated residual-era F2Pool hit (15 Nov)" },
+      { "kind": "btc-height", "value": "976350", "label": "first post-recovery parent (18 Nov)" },
+      { "kind": "child-height", "value": "7601886", "label": "first post-recovery Hathor block" },
       { "kind": "source", "value": "auxpow:hathor" },
       { "kind": "pool", "value": "F2Pool" }
     ],
     "figures": [
       {
         "kind": "series-chart",
-        "caption": "Hathor block weight before, during, and after the June 2026 collapse.",
-        "accessible_summary": "Hathor block weight held near 68.7 until falling 11.8 bits (~3,500x less work) between June 10 and June 12, 2026 to a 56.9 floor.",
+        "caption": "Hathor block weight across the June 2026 collapse, five-month floor, and November 17 recovery.",
+        "accessible_summary": "Hathor block weight held near 68.7 until falling 11.8 bits (~3,500x less work) on June 10–12, 2026 to a 56.91 floor through late October, then climbed back to 68.86–69.86 on November 17–20 and held near 68.9 through December 30, 2026.",
         "summary": [
-          { "label": "Work reduction", "value": "~3,500×", "detail": "About 11.8 difficulty bits" },
-          { "label": "Before", "value": "~68.7", "detail": "Block weight through 10 Jun" },
-          { "label": "After", "value": "56.9", "detail": "New floor through 29 Jul" }
+          { "label": "Collapse & drought", "value": "5 months", "detail": "68.7 → 56.91 floor (10 Jun to 17 Nov)" },
+          { "label": "Recovery", "value": "68.8–69.9", "detail": "Rebounded 17–18 Nov (~3,500× more work)" },
+          { "label": "Post-recovery parents", "value": "134", "detail": "All F2Pool from 18 Nov (135 post-collapse incl. 15 Nov)" }
         ],
         "y_label": "block weight (log2 difficulty)",
         "y_min": 56.0,
-        "y_max": 70.0,
+        "y_max": 72.0,
         "series": [
           {
             "label": "Hathor block weight",
@@ -323,44 +930,57 @@ export const FINDINGS = [
               { "t": "2026-04-25", "v": 68.09 },
               { "t": "2026-05-12", "v": 68.03 },
               { "t": "2026-05-30", "v": 69.08 },
-              { "t": "2026-06-06", "v": 68.84 },
               { "t": "2026-06-08", "v": 68.78 },
-              { "t": "2026-06-10T01:20", "v": 68.68 },
               { "t": "2026-06-10T11:44", "v": 68.66 },
-              { "t": "2026-06-10T12:30", "v": 66.21 },
               { "t": "2026-06-10T13:12", "v": 64.04 },
-              { "t": "2026-06-10T13:48", "v": 62.1 },
               { "t": "2026-06-10T14:23", "v": 60.3 },
               { "t": "2026-06-12", "v": 56.91 },
-              { "t": "2026-06-24", "v": 56.91 },
-              { "t": "2026-07-07", "v": 56.91 },
-              { "t": "2026-07-21", "v": 56.91 },
-              { "t": "2026-07-29", "v": 56.91 }
+              { "t": "2026-07-17", "v": 56.91 },
+              { "t": "2026-08-27", "v": 56.91 },
+              { "t": "2026-10-08", "v": 56.91 },
+              { "t": "2026-10-25", "v": 56.91 },
+              { "t": "2026-10-30", "v": 59.49 },
+              { "t": "2026-11-08", "v": 57.71 },
+              { "t": "2026-11-16", "v": 57.51 },
+              { "t": "2026-11-17T13:56", "v": 57.29 },
+              { "t": "2026-11-17T14:29", "v": 61.04 },
+              { "t": "2026-11-17T18:15", "v": 65.08 },
+              { "t": "2026-11-18T01:18", "v": 68.86 },
+              { "t": "2026-11-20", "v": 69.86 },
+              { "t": "2026-11-24", "v": 69.25 },
+              { "t": "2026-12-04", "v": 69.12 },
+              { "t": "2026-12-15", "v": 69.22 },
+              { "t": "2026-12-22", "v": 68.8 },
+              { "t": "2026-12-30", "v": 68.87 }
             ]
           }
         ],
         "markers": [
-          { "t": "2026-06-10T12:00", "label": "Collapse begins", "detail": "12:00 UTC, 10 Jun" }
+          { "t": "2026-06-10T12:00", "label": "Collapse", "detail": "10 Jun 12:00 UTC" },
+          { "t": "2026-11-17T14:00", "label": "Recovery", "detail": "17 Nov ~14:00 UTC" }
         ],
         "bands": [
-          { "from": "2026-06-10T12:00", "to": "2026-06-12", "label": "~3,500× less work", "detail": "68.7 → 56.9" }
+          { "from": "2026-06-10T12:00", "to": "2026-11-17T14:00", "label": "5-month low-hashrate regime", "detail": "~3,500× less work" }
         ],
         "references": [
-          { "v": 68.7, "label": "Pre-collapse regime ~68.7" },
-          { "v": 56.91, "label": "Post-collapse floor 56.9" }
+          { "v": 56.91, "label": "Floor 56.9" }
         ],
         "x_ticks": [
           "2026-02-14",
-          "2026-04-25",
           "2026-06-10",
-          "2026-07-29"
+          "2026-09-01",
+          "2026-11-17",
+          "2026-12-30"
         ],
-        "note": "Sampled from the Hathor public node API, 2026-07-29."
+        "note": "Block weight sampled from the Hathor public node API through 2026-12-30 (height 7,723,300; pre-collapse baseline ~68.7); parent counts queried from live auxpow:hathor capture on 2026-12-30."
       }
     ],
     "references": [
       { "id": 1, "label": "Hathor mainnet public node API (block weight series)", "url": "https://node1.mainnet.hathor.network/v1a/status" },
-      { "id": 2, "label": "mempool.space - F2Pool mined blocks", "url": "https://mempool.space/mining/pool/f2pool" }
+      { "id": 2, "label": "mempool.space - F2Pool mined blocks", "url": "https://mempool.space/mining/pool/f2pool" },
+      { "id": 3, "label": "mempool.space - Canonical Bitcoin block 975,920", "url": "https://mempool.space/block/975920" },
+      { "id": 4, "label": "mempool.space - Canonical Bitcoin block 976,350", "url": "https://mempool.space/block/976350" },
+      { "id": 5, "label": "Hathor Explorer - Address H9vseAaq1up5xQDQQK7PZvziGuxj5X46fT", "url": "https://explorer.hathor.network/address/H9vseAaq1up5xQDQQK7PZvziGuxj5X46fT" }
     ]
   },
   {
@@ -373,14 +993,242 @@ export const FINDINGS = [
     "affected_sources": [
       "auxpow:terracoin"
     ],
-    "summary": "Post-cutoff Terracoin witnesses in May and August 2026 motivate continuous live capture alongside the pinned historical publication.",
-    "body": "Terracoin block `3,220,057` commits to canonical Bitcoin block `950,154` (absent from the earlier pinned snapshot), and block `3,288,246` commits to MiningDutch Bitcoin block `964,388` on 28 August 2026.[^1]\n\nLive capture and the refreshed Research publication authenticate both proofs through Bitcoin Core, while cursor and capture-error state track collection health independently of sparse Bitcoin-difficulty wins.",
+    "summary": "Three post-cutoff Terracoin witnesses in May, June, and August 2026 motivate continuous live capture alongside the pinned historical publication, even across multi-month quiet stretches.",
+    "body": "Three Terracoin blocks met full Bitcoin difficulty after the earlier pinned publication cutoff: Terracoin `3,220,057` committed to Mining-Dutch Bitcoin block `950,154` (`2026-05-20 00:13:28 UTC`), Terracoin `3,246,084` committed to Bitcoin block `955,609` (`2026-06-27 05:34:44 UTC`, unresolved pool), and Terracoin `3,288,246` committed to Mining-Dutch Bitcoin block `964,388` (`2026-08-28 04:20:56 UTC`).[^1][^2][^3] The May witness (`950,154`) was first surfaced in a retained June Terracoin node refresh prior to live polling; when continuous `auxpow:terracoin` capture deployed on September 29, 2026 (`v0.9.0`), Terracoin mainnet RPC backfill authenticated all three post-cutoff witnesses (`950,154`, `955,609`, and `964,388`, ingested September 30 through October 2).\n\nNo further Bitcoin-difficulty Terracoin witnesses have appeared between `964,388` and `2026-12-30` (Terracoin height `3,371,990`, Bitcoin `982,270`)—including three full months of continuous live polling since September 29—illustrating why live capture relies on cursor progress and capture-error state rather than event recency to judge collection health on low-hashrate AuxPoW chains. (Updated `2026-12-30` to add the June 27 witness and extend live-polling status through year-end.)",
     "anchors": [
-      { "kind": "btc-height", "value": "950154", "label": "recovered canonical parent" },
+      { "kind": "btc-height", "value": "950154", "label": "May 2026 witness (Mining-Dutch)" },
+      { "kind": "btc-height", "value": "955609", "label": "June 2026 witness (Unknown pool)" },
+      { "kind": "btc-height", "value": "964388", "label": "August 2026 witness (Mining-Dutch)" },
+      { "kind": "child-height", "value": "3220057", "label": "May Terracoin block" },
+      { "kind": "child-height", "value": "3246084", "label": "June Terracoin block" },
+      { "kind": "child-height", "value": "3288246", "label": "August Terracoin block" },
       { "kind": "source", "value": "auxpow:terracoin" }
     ],
+    "figures": [
+      {
+        "kind": "event-timeline",
+        "caption": "Post-cutoff Bitcoin-difficulty Terracoin witnesses (May surfaced pre-live; all three authenticated via RPC backfill at v0.9.0 launch) and live polling through December 30, 2026.",
+        "accessible_summary": "Three Terracoin blocks met Bitcoin difficulty on May 20 (BTC 950,154, first surfaced in a June node refresh), June 27 (BTC 955,609), and August 28, 2026 (BTC 964,388), with all three authenticated via Terracoin RPC backfill when live polling launched on September 29, 2026; zero additional Bitcoin-difficulty wins appeared through December 30, 2026.",
+        "summary": [
+          { "label": "2026 post-cutoff wins", "value": "3", "detail": "20 May (pre-live), 27 Jun & 28 Aug (v0.9.0 backfill)" },
+          { "label": "Live polling start", "value": "29 Sep 2026", "detail": "Continuous capture since v0.9.0" },
+          { "label": "Quiet stretch", "value": "4 months", "detail": "0 wins since Aug through 30 Dec (TRC 3,371,990)" }
+        ],
+        "x_ticks": [
+          "2026-05-20T00:13",
+          "2026-07-01",
+          "2026-08-28",
+          "2026-11-01",
+          "2026-12-30T06:28"
+        ],
+        "events": [
+          { "t": "2026-05-20T00:13", "lane": "TRC wins", "label": "BTC 950,154", "detail": "Mining-Dutch · TRC 3,220,057" },
+          { "t": "2026-06-27T05:34", "lane": "TRC wins", "label": "BTC 955,609", "detail": "Unknown · TRC 3,246,084" },
+          { "t": "2026-08-28T04:20", "lane": "TRC wins", "label": "BTC 964,388", "detail": "Mining-Dutch · TRC 3,288,246" },
+          { "t": "2026-09-29T00:00", "lane": "Live cursor", "label": "Live poller", "detail": "Deployed in v0.9.0" },
+          { "t": "2026-12-30T06:28", "lane": "Live cursor", "label": "Poller tip", "detail": "TRC 3,371,990" }
+        ],
+        "intervals": [
+          { "from": "2026-08-28", "to": "2026-12-30", "lane": "TRC wins", "label": "No BTC-difficulty wins" }
+        ],
+        "note": "BTC 950,154 was first reported from a retained June refresh prior to live capture; all three May–August 2026 witnesses were authenticated into live capture by v0.9.0 RPC backfill (30 Sep–2 Oct), followed by continuous live polling through 2026-12-30 (11,295 total events)."
+      }
+    ],
     "references": [
-      { "id": 1, "label": "mempool.space - Bitcoin block 950,154", "url": "https://mempool.space/block/950154" }
+      { "id": 1, "label": "mempool.space - Canonical Bitcoin block 950,154", "url": "https://mempool.space/block/950154" },
+      { "id": 2, "label": "mempool.space - Canonical Bitcoin block 955,609", "url": "https://mempool.space/block/955609" },
+      { "id": 3, "label": "mempool.space - Canonical Bitcoin block 964,388", "url": "https://mempool.space/block/964388" }
+    ]
+  },
+  {
+    "slug": "two-block-reorg-941881-2026-03",
+    "title": "March 23, 2026 two-block Bitcoin reorg witnessed across five child chains",
+    "category": "chain-incident",
+    "status": "concluded",
+    "observed_at": "2026-03-23",
+    "published_at": "2026-12-30",
+    "affected_sources": [
+      "auxpow:namecoin",
+      "auxpow:rsk",
+      "auxpow:elastos",
+      "auxpow:fractal",
+      "auxpow:syscoin"
+    ],
+    "summary": "On March 23, 2026, a two-block reorganization at heights 941,881–941,882—the only multi-block stale branch of 2024–2026—displaced an AntPool and ViaBTC branch behind Foundry USA's seven-block canonical streak.",
+    "body": "After Foundry USA mined canonical block `941,880` (`2026-03-23 15:48:05 UTC`), the Bitcoin tip split for two blocks: AntPool's competing `941,881` carries a header timestamp (`15:49:35 UTC`) `12` seconds earlier than Foundry's canonical `941,881` (`15:49:47 UTC`), and ViaBTC's competing `941,882` extending AntPool's branch carries a header timestamp (`15:51:19 UTC`) `6` seconds earlier than Foundry's canonical `941,882` (`15:51:25 UTC`).[^1][^2][^3]\n\nFoundry USA broke the tie with `941,883` (`15:54:49 UTC`) and mined seven consecutive canonical blocks (`941,879` through `941,885`) in `21` minutes `39` seconds, leaving `941,881`–`941,882` as the only depth-2 or deeper stale branch in the monitor across 2024–2026 (the first since height `775,827` in February 2023).[^1]\n\nAuxPoW capture (backfilled from the monitor's child-chain nodes) preserved both stale members across multiple chains: AntPool's `941,881` across four chains (`auxpow:namecoin` `817,176`, `auxpow:rsk` `8,655,949`, `auxpow:elastos` `2,175,018`, `auxpow:fractal` `1,615,393`) and ViaBTC's `941,882` across five chains (adding `auxpow:syscoin` `2,209,150`). Rootstock's uncle mechanism recorded both competing Bitcoin parents at the same RSK heights: AntPool's stale `941,881` won canonical RSK `8,655,949` while Foundry's canonical `941,881` became RSK uncle `0`, and both competing `941,882` parents survived as RSK uncles `0` and `1` at `8,655,953`.",
+    "anchors": [
+      { "kind": "btc-height", "value": "941880", "label": "branch point (Foundry USA)" },
+      { "kind": "btc-height", "value": "941881", "label": "AntPool stale (4 chains) vs Foundry canonical" },
+      { "kind": "btc-height", "value": "941882", "label": "ViaBTC stale (5 chains) vs Foundry canonical" },
+      { "kind": "btc-height", "value": "941883", "label": "Foundry tie-breaker" },
+      { "kind": "source", "value": "auxpow:namecoin" },
+      { "kind": "source", "value": "auxpow:rsk" },
+      { "kind": "source", "value": "auxpow:elastos" },
+      { "kind": "source", "value": "auxpow:fractal" },
+      { "kind": "source", "value": "auxpow:syscoin" },
+      { "kind": "pool", "value": "Foundry USA" },
+      { "kind": "pool", "value": "AntPool" },
+      { "kind": "pool", "value": "ViaBTC" }
+    ],
+    "figures": [
+      {
+        "kind": "event-timeline",
+        "caption": "Key inflection blocks of Foundry USA's seven-block canonical streak (941,879–941,885) versus the competing two-block AntPool/ViaBTC branch.",
+        "accessible_summary": "Between 15:43 and 16:04 UTC on March 23, 2026, Foundry USA mined seven consecutive canonical blocks from 941,879 through 941,885 while AntPool (941,881 at 15:49:35 UTC) and ViaBTC (941,882 at 15:51:19 UTC) formed a competing two-block branch witnessed across five AuxPoW chains.",
+        "summary": [
+          { "label": "Branch depth", "value": "2 blocks", "detail": "Only depth-2+ stale branch of 2024–2026" },
+          { "label": "Winning streak", "value": "7 blocks", "detail": "Foundry 941,879–941,885 in 21m 39s" },
+          { "label": "AuxPoW coverage", "value": "4 & 5 chains", "detail": "Including paired RSK canonical/uncle witnesses" }
+        ],
+        "x_ticks": [
+          "2026-03-23T15:43",
+          "2026-03-23T15:49",
+          "2026-03-23T15:55",
+          "2026-03-23T16:04"
+        ],
+        "events": [
+          { "t": "2026-03-23T15:43", "lane": "Canonical", "label": "941,879", "detail": "Foundry 15:43:07" },
+          { "t": "2026-03-23T15:49", "lane": "Stale branch", "label": "941,881 AntPool", "detail": "4 chains · 15:49:35" },
+          { "t": "2026-03-23T15:51", "lane": "Stale branch", "label": "941,882 ViaBTC", "detail": "5 chains · 15:51:19" },
+          { "t": "2026-03-23T15:48", "lane": "Canonical", "label": "941,880 split", "detail": "Foundry 15:48:05" },
+          { "t": "2026-03-23T16:04", "lane": "Canonical", "label": "941,885", "detail": "7th Foundry block" },
+          { "t": "2026-03-23T15:55", "lane": "Canonical", "label": "941,883 tie-break", "detail": "Foundry 15:54:49" }
+        ],
+        "intervals": [
+          { "from": "2026-03-23T15:43", "to": "2026-03-23T16:04", "lane": "Canonical", "label": "Foundry 7-block streak" }
+        ],
+        "note": "Checked against the stale-branch navigator through 2026-12-30 (BTC 982,270); intermediate canonical streak blocks 941,881, 941,882, and 941,884 are omitted from the marker dots for readability. Bitcoin header timestamps are self-reported."
+      }
+    ],
+    "references": [
+      { "id": 1, "label": "bnoc.xyz - Two-block reorg at height 941,880 (b10c)", "url": "https://bnoc.xyz/t/two-block-reorg-at-height-941880/97" },
+      { "id": 2, "label": "mempool.space - Canonical Bitcoin block 941,881", "url": "https://mempool.space/block/941881" },
+      { "id": 3, "label": "mempool.space - Canonical Bitcoin block 941,882", "url": "https://mempool.space/block/941882" }
+    ]
+  },
+  {
+    "slug": "mara-exits-fractal-2026-02",
+    "title": "MARA Pool quietly exits Fractal Bitcoin after 16 months",
+    "category": "pool-exit",
+    "status": "concluded",
+    "observed_at": "2026-02-11",
+    "published_at": "2026-12-30",
+    "affected_sources": [
+      "auxpow:fractal"
+    ],
+    "summary": "MARA Pool ended 16 months and 2,651 canonical Fractal Bitcoin merge-mined parents after Bitcoin block 936,002 on February 11, 2026, logging zero AuxPoW parents across 2,315 subsequent blocks.",
+    "body": "One month after Fractal Bitcoin's September 9, 2024 mainnet launch, MARA Pool began merge-mining Fractal at Bitcoin height `865,151` (`2024-10-11 07:42:38 UTC`).[^1][^2][^3] Across the next `16` months, MARA Pool contributed `2,651` canonical Fractal parents—between `134` and `217` per full month, covering `65%` to `82%` of its canonical Bitcoin block production.\n\nBitcoin block `936,002` (`2026-02-11 05:37:17 UTC`) was MARA Pool's final Fractal parent.[^4] Across the following `10.5` months through `2026-12-30` (Bitcoin `982,270`), MARA mined `2,315` consecutive canonical Bitcoin blocks with `0` Fractal parents and `0` witnesses on any other tracked AuxPoW chain.\n\nNo public announcement accompanied the exit. MARA Pool's February shutdown preceded Foundry USA's June 24 cutoff and Braiins Pool's June 30 departure from Fractal merged mining later in 2026.",
+    "anchors": [
+      { "kind": "btc-height", "value": "865151", "label": "first MARA Pool Fractal parent (11 Oct 2024)" },
+      { "kind": "btc-height", "value": "936002", "label": "final MARA Pool Fractal parent (11 Feb 2026)" },
+      { "kind": "source", "value": "auxpow:fractal" },
+      { "kind": "pool", "value": "MARA Pool" }
+    ],
+    "figures": [
+      {
+        "kind": "series-chart",
+        "caption": "Monthly canonical MARA Pool Bitcoin blocks versus Fractal Bitcoin merge-mined parents.",
+        "accessible_summary": "MARA Pool produced 116 to 217 Fractal parents per month from October 2024 through January 2026, dropped to 53 in February 2026 ending at block 936,002 on February 11, and recorded zero across March through December 2026.",
+        "summary": [
+          { "label": "Active window", "value": "16 months", "detail": "2,651 canonical Fractal parents" },
+          { "label": "Last parent", "value": "BTC 936,002", "detail": "11 Feb 2026 05:37:17 UTC" },
+          { "label": "Post-exit", "value": "0 / 2,315", "detail": "MARA blocks through 30 Dec 2026" }
+        ],
+        "y_label": "canonical MARA blocks / month",
+        "y_min": 0.0,
+        "y_max": 480.0,
+        "series": [
+          {
+            "label": "MARA canonical BTC blocks",
+            "mark": "line",
+            "style": "solid",
+            "points": [
+              { "t": "2024-10-01", "v": 199.0 },
+              { "t": "2024-11-01", "v": 254.0 },
+              { "t": "2024-12-01", "v": 249.0 },
+              { "t": "2025-01-01", "v": 217.0 },
+              { "t": "2025-02-01", "v": 206.0 },
+              { "t": "2025-03-01", "v": 242.0 },
+              { "t": "2025-04-01", "v": 204.0 },
+              { "t": "2025-05-01", "v": 280.0 },
+              { "t": "2025-06-01", "v": 207.0 },
+              { "t": "2025-07-01", "v": 207.0 },
+              { "t": "2025-08-01", "v": 208.0 },
+              { "t": "2025-09-01", "v": 218.0 },
+              { "t": "2025-10-01", "v": 180.0 },
+              { "t": "2025-11-01", "v": 200.0 },
+              { "t": "2025-12-01", "v": 215.0 },
+              { "t": "2026-01-01", "v": 220.0 },
+              { "t": "2026-02-01", "v": 204.0 },
+              { "t": "2026-03-01", "v": 229.0 },
+              { "t": "2026-04-01", "v": 212.0 },
+              { "t": "2026-05-01", "v": 235.0 },
+              { "t": "2026-06-01", "v": 253.0 },
+              { "t": "2026-07-01", "v": 197.0 },
+              { "t": "2026-08-01", "v": 215.0 },
+              { "t": "2026-09-01", "v": 232.0 },
+              { "t": "2026-10-01", "v": 228.0 },
+              { "t": "2026-11-01", "v": 212.0 },
+              { "t": "2026-12-01", "v": 162.0 }
+            ]
+          },
+          {
+            "label": "MARA Fractal parents",
+            "mark": "line",
+            "style": "dashed",
+            "points": [
+              { "t": "2024-10-01", "v": 116.0 },
+              { "t": "2024-11-01", "v": 206.0 },
+              { "t": "2024-12-01", "v": 171.0 },
+              { "t": "2025-01-01", "v": 176.0 },
+              { "t": "2025-02-01", "v": 169.0 },
+              { "t": "2025-03-01", "v": 180.0 },
+              { "t": "2025-04-01", "v": 166.0 },
+              { "t": "2025-05-01", "v": 217.0 },
+              { "t": "2025-06-01", "v": 156.0 },
+              { "t": "2025-07-01", "v": 134.0 },
+              { "t": "2025-08-01", "v": 137.0 },
+              { "t": "2025-09-01", "v": 157.0 },
+              { "t": "2025-10-01", "v": 143.0 },
+              { "t": "2025-11-01", "v": 142.0 },
+              { "t": "2025-12-01", "v": 163.0 },
+              { "t": "2026-01-01", "v": 165.0 },
+              { "t": "2026-02-01", "v": 53.0 },
+              { "t": "2026-03-01", "v": 0.0 },
+              { "t": "2026-04-01", "v": 0.0 },
+              { "t": "2026-05-01", "v": 0.0 },
+              { "t": "2026-06-01", "v": 0.0 },
+              { "t": "2026-07-01", "v": 0.0 },
+              { "t": "2026-08-01", "v": 0.0 },
+              { "t": "2026-09-01", "v": 0.0 },
+              { "t": "2026-10-01", "v": 0.0 },
+              { "t": "2026-11-01", "v": 0.0 },
+              { "t": "2026-12-01", "v": 0.0 }
+            ]
+          }
+        ],
+        "markers": [
+          { "t": "2026-02-11", "label": "Exit", "detail": "BTC 936,002 · 11 Feb" }
+        ],
+        "bands": [
+          { "from": "2026-02-11", "to": "2026-12-01", "label": "0 since 11 Feb", "detail": "2,315 MARA blocks" }
+        ],
+        "x_ticks": [
+          "2024-10-01",
+          "2025-04-01",
+          "2025-10-01",
+          "2026-02-11",
+          "2026-07-01",
+          "2026-12-01"
+        ],
+        "note": "UTC calendar months; December 2026 runs through 2026-12-30 (BTC 982,270). Queried 2026-12-30."
+      }
+    ],
+    "references": [
+      { "id": 1, "label": "Fractal Bitcoin - Mainnet Launching September 9, 2024", "url": "https://fractalbitcoin.io/updates/fractal-mainnet-launching-september-9-2024" },
+      { "id": 2, "label": "Fractal Bitcoin - 1-Year Update: Building Consistently, Scaling With Bitcoin", "url": "https://fractalbitcoin.io/updates/fractal-bitcoin-1-year-update-building-consistently-scaling-with-bitcoin" },
+      { "id": 3, "label": "mempool.space - Canonical Bitcoin block 865,151", "url": "https://mempool.space/block/865151" },
+      { "id": 4, "label": "mempool.space - Canonical Bitcoin block 936,002", "url": "https://mempool.space/block/936002" }
     ]
   },
   {
@@ -545,6 +1393,440 @@ export const FINDINGS = [
     "references": [
       { "id": 1, "label": "Rootstock - Bitcoin Mining 2.0: Foundry Now Merge Mines Rootstock", "url": "https://rootstock.io/blog/bitcoin-mining-2-0-foundry-now-merge-mines-rootstock/" },
       { "id": 2, "label": "mempool.space - Bitcoin block 893,543", "url": "https://mempool.space/block/893543" }
+    ]
+  },
+  {
+    "slug": "braiins-malformed-core-nested-header-2024-07",
+    "title": "Braiins Pool blocks carry Bitcoin's only malformed Core DAO OP_RETURN commitments",
+    "category": "pool-incident",
+    "status": "concluded",
+    "observed_at": "2024-07-23",
+    "observed_until": "2024-08-28",
+    "published_at": "2026-12-30",
+    "affected_sources": [
+      "live-chaintip:bitcoin:core"
+    ],
+    "summary": "Across 982,270 canonical Bitcoin blocks through December 30, 2026, the protocol-commitment decoder finds only one malformed CORE script (nested_header), appearing on five Braiins Pool blocks immediately after a single valid block copying SpiderPool's payload.",
+    "body": "Core DAO delegated proof of work (DPoW) reads a 47-byte Bitcoin coinbase `OP_RETURN` script beginning with the 7-byte prefix `6a2d434f524501` (`OP_RETURN <45> CORE\\x01`), followed by a 20-byte validator address and a 20-byte reward address.[^1]\n\nAcross `982,270` canonical Bitcoin blocks through `2026-12-30`, the monitor records `103` distinct valid `CORE` scripts and exactly `1` malformed script (`nested_header`), appearing on five Braiins Pool (`/slush/`) blocks between July 24 and August 28, 2024. The day before those malformed blocks began, Braiins mined its only valid `CORE` commitment ever at height `853,556` (`2024-07-23 11:53:30 UTC`)—carrying a byte-for-byte copy of SpiderPool's active payload (validator `0x64db24a6...`, reward `0x96a66890...`).[^2]\n\nStarting at `853,776` (`2024-07-24 23:19:22 UTC`) and repeating on `854,803`, `856,445`, `858,198`, and `858,870`, the coinbase kept the same validator address and carried a distinct unmapped reward address (`0xd0f189ff...`, seen nowhere else in canonical valid `CORE` commitments) while prepending `6a2d434f524501` twice, producing a 54-byte double-wrapped script (`6a2d434f5245016a2d434f524501...`).[^3][^4] After `858,870`, Braiins Pool blocks carried no further `CORE` commitments, valid or malformed—consistent with a short-lived integration test that wrapped an already-prefixed output script. Because Braiins Pool blocks carried AntPool-associated child-chain reward addresses across November 2023 through June 2026, template authorship for these July–August 2024 blocks cannot be established from coinbase data alone.",
+    "anchors": [
+      { "kind": "btc-height", "value": "853556", "label": "single valid block copying SpiderPool payload" },
+      { "kind": "btc-height", "value": "853776", "label": "first double-wrapped nested_header block" },
+      { "kind": "btc-height", "value": "858870", "label": "fifth and final malformed CORE block" },
+      { "kind": "source", "value": "live-chaintip:bitcoin:core" },
+      { "kind": "pool", "value": "Braiins Pool" }
+    ],
+    "figures": [
+      {
+        "kind": "event-timeline",
+        "caption": "Complete Core DAO coinbase commitment sequence on Braiins Pool blocks from July 23 to August 28, 2024.",
+        "accessible_summary": "Braiins Pool blocks carried one valid CORE commitment matching SpiderPool's script at block 853,556 on July 23, 2024, followed by five malformed nested_header scripts at blocks 853,776, 854,803, 856,445, 858,198, and 858,870 through August 28, 2024.",
+        "summary": [
+          { "label": "Valid CORE blocks", "value": "1", "detail": "BTC 853,556 (SpiderPool payload)" },
+          { "label": "Malformed blocks", "value": "5", "detail": "Only malformed CORE script on chain" },
+          { "label": "Failure mode", "value": "nested_header", "detail": "6a2d434f524501 prepended twice" }
+        ],
+        "x_ticks": [
+          "2024-07-23T11:53",
+          "2024-08-01",
+          "2024-08-15",
+          "2024-08-28T21:27"
+        ],
+        "events": [
+          { "t": "2024-07-23T11:53", "lane": "Valid CORE", "label": "853,556", "detail": "SpiderPool 0x96a6..." },
+          { "t": "2024-07-24T23:19", "lane": "Malformed", "label": "853,776", "detail": "1st nested_header" },
+          { "t": "2024-07-31T11:52", "lane": "Malformed", "label": "854,803", "detail": "2nd nested_header" },
+          { "t": "2024-08-12T10:04", "lane": "Malformed", "label": "856,445", "detail": "3rd nested_header" },
+          { "t": "2024-08-24T05:12", "lane": "Malformed", "label": "858,198", "detail": "4th nested_header" },
+          { "t": "2024-08-28T21:27", "lane": "Malformed", "label": "858,870", "detail": "5th & final block" }
+        ],
+        "note": "Decoded from 982,270 canonical Bitcoin coinbases through 2026-12-30 via the protocol_commitment layer; a declared reward address is an association, not proof of account control or template authorship."
+      }
+    ],
+    "references": [
+      { "id": 1, "label": "Core DAO Docs - Satoshi Plus Delegated Proof of Work (DPoW)", "url": "https://docs.coredao.org/docs/Learn/core-concepts/satoshi-plus-consensus/DPoW" },
+      { "id": 2, "label": "mempool.space - Canonical Bitcoin block 853,556", "url": "https://mempool.space/block/853556" },
+      { "id": 3, "label": "mempool.space - Canonical Bitcoin block 853,776", "url": "https://mempool.space/block/853776" },
+      { "id": 4, "label": "mempool.space - Canonical Bitcoin block 858,870", "url": "https://mempool.space/block/858870" }
+    ]
+  },
+  {
+    "slug": "bitdeer-lost-block-sichuan-blackout-2021-06",
+    "title": "Bitdeer loses a full-difficulty block during a 100-minute June 2021 gap",
+    "category": "pool-incident",
+    "status": "concluded",
+    "observed_at": "2021-06-21",
+    "observed_until": "2021-06-22",
+    "published_at": "2026-12-30",
+    "affected_sources": [
+      "auxpow:namecoin"
+    ],
+    "summary": "During a 99.9-minute canonical gap on June 21–22, 2021 amid China's Sichuan mining shutdowns, Namecoin 564,324 preserves a stale Bitdeer block for 688,437 that rival winner Braiins Pool built on in Namecoin 564,325 six minutes before its canonical Bitcoin header timestamp (assuming an accurate Braiins Pool clock).",
+    "body": "Immediately after Sichuan authorities ordered hydroelectric cryptocurrency mining farms shut down by June 20, 2021 amid sharp global hashrate declines, Bitcoin experienced a `99.9`-minute canonical gap between block `688,436` (MARA Pool, `2021-06-21 23:28:29 UTC`) and canonical block `688,437` (Braiins Pool, `2021-06-22 01:08:25 UTC`).[^1][^2][^3][^4]\n\nNamecoin block `564,324` (`child_block_time` `2021-06-22 00:01:37 UTC`) preserves a competing full-difficulty Bitcoin header for height `688,437` attributed to Bitdeer (`6.25 BTC` in foregone subsidy). Bitdeer's Bitcoin header `nTime` (`2021-06-21 23:28:39 UTC`) sits `+5,986` seconds earlier than Braiins Pool's canonical `688,437`—the largest positive header-time deficit of any post-2016 stale block in the monitor's archive.\n\nNeither Bitdeer's Bitcoin `nTime` (`23:28:39 UTC`) nor its own Namecoin `564,324` timestamp (`00:01:37 UTC`) upper-bounds when Bitdeer solved the block, because both are miner-set template timestamps fixed before hashing within the same job (an honest `00:01:37` clock puts the solve at or after `00:01:37`, about `33` minutes—`32` minutes `58` seconds—after the stale Bitcoin `nTime`). An independent upper bound comes from the very next canonical Namecoin block, `564,325`, which builds directly on `564,324` and was mined by Braiins Pool—the same pool that won canonical Bitcoin `688,437`. Namecoin `564,325` carries a Braiins Pool template timestamp of `01:02:25 UTC` (alongside Braiins Pool's RSK block `3,454,419` at `01:08:01 UTC`, just before canonical Bitcoin `688,437` at `01:08:25 UTC`). Assuming an accurate Braiins Pool Namecoin clock, Bitdeer's `564,324`—carrying Bitdeer's valid Bitcoin `688,437` header in its AuxPoW—had already reached the Namecoin network at least `6` minutes before Braiins Pool's winning Bitcoin header timestamp, so Braiins Pool built Namecoin `564,325` atop Bitdeer's block while mining a competing Bitcoin `688,437` atop MARA's `688,436`. Bitdeer still landed three canonical Bitcoin blocks across `688,400` to `688,500`, consistent with a transient Bitcoin submission or relay failure rather than a total pool outage.",
+    "anchors": [
+      { "kind": "btc-height", "value": "688436", "label": "prior canonical block (MARA Pool)" },
+      { "kind": "btc-height", "value": "688437", "label": "Bitdeer stale and Braiins canonical winner" },
+      { "kind": "child-height", "value": "564324", "label": "Bitdeer Namecoin witness (00:01:37 UTC)" },
+      { "kind": "child-height", "value": "564325", "label": "Braiins Namecoin child built on 564,324 (01:02:25 UTC)" },
+      { "kind": "source", "value": "auxpow:namecoin" },
+      { "kind": "pool", "value": "Bitdeer" }
+    ],
+    "figures": [
+      {
+        "kind": "event-timeline",
+        "caption": "Canonical 99.9-minute gap at height 688,437 versus Bitdeer's stale header and the consecutive canonical Namecoin blocks 564,324 and 564,325.",
+        "accessible_summary": "Between canonical block 688,436 at 23:28 UTC on June 21, 2021 and canonical block 688,437 at 01:08 UTC on June 22, Bitdeer's stale block carries nTime 23:28:39 UTC and Namecoin 564,324 carries template time 00:01:37 UTC; rival winner Braiins Pool built Namecoin 564,325 on top of 564,324 with template time 01:02:25 UTC, six minutes before its canonical Bitcoin 688,437 header at 01:08:25 UTC.",
+        "summary": [
+          { "label": "Canonical gap", "value": "99.9 min", "detail": "BTC 688,436 to 688,437" },
+          { "label": "Header deficit", "value": "+5,986s", "detail": "Largest post-2016 early-stale deficit" },
+          { "label": "Rival NMC bound", "value": "6.0 min", "detail": "Braiins NMC 564,325 built on 564,324 at 01:02" }
+        ],
+        "x_ticks": [
+          "2021-06-21T23:28",
+          "2021-06-22T00:01",
+          "2021-06-22T00:35",
+          "2021-06-22T01:08"
+        ],
+        "events": [
+          { "t": "2021-06-21T23:28", "lane": "Canonical BTC", "label": "688,436 MARA", "detail": "23:28:29 UTC" },
+          { "t": "2021-06-21T23:29", "lane": "Bitdeer stale", "label": "Stale nTime", "detail": "23:28:39 UTC (+5,986s)" },
+          { "t": "2021-06-22T00:01", "lane": "Bitdeer stale", "label": "NMC 564,324", "detail": "Template 00:01:37 UTC" },
+          { "t": "2021-06-22T01:02", "lane": "Namecoin tip", "label": "NMC 564,325", "detail": "Braiins on 564,324 (01:02:25)" },
+          { "t": "2021-06-22T01:08", "lane": "Canonical BTC", "label": "688,437 Braiins", "detail": "01:08:25 UTC" }
+        ],
+        "intervals": [
+          { "from": "2021-06-21T23:28", "to": "2021-06-22T01:08", "lane": "Canonical BTC", "label": "99.9-minute drought" }
+        ],
+        "note": "Positive delta means the stale header timestamp precedes canonical 688,437. Child block timestamps are miner-set before hashing; Braiins Pool building NMC 564,325 atop 564,324 provides the independent upper bound."
+      }
+    ],
+    "references": [
+      { "id": 1, "label": "mempool.space - Canonical Bitcoin block 688,436", "url": "https://mempool.space/block/688436" },
+      { "id": 2, "label": "mempool.space - Canonical Bitcoin block 688,437", "url": "https://mempool.space/block/688437" },
+      { "id": 3, "label": "Global Times - China to shut down over 90% of its Bitcoin mining capacity after local bans (Jun 20, 2021)", "url": "https://www.globaltimes.cn/page/202106/1226598.shtml" },
+      { "id": 4, "label": "CoinDesk Research - Q2 2021 Quarterly Review", "url": "https://downloads.coindesk.com/research/A-New-Crypto-Bear-Market-Begins-CoinDesk-Quarterly-Review-2021-Q2.pdf" }
+    ]
+  },
+  {
+    "slug": "binance-frozen-template-652526-2020-10",
+    "title": "Binance Pool mines five stale blocks on a frozen 652,526 template over 83 hours",
+    "category": "pool-incident",
+    "status": "concluded",
+    "observed_at": "2020-10-13",
+    "observed_until": "2020-10-16",
+    "published_at": "2026-12-30",
+    "affected_sources": [
+      "auxpow:namecoin",
+      "auxpow:elastos"
+    ],
+    "summary": "Binance Pool produced five full-difficulty stale blocks at Bitcoin height 652,526 (~31.25 BTC in subsidies) carrying an identical frozen header timestamp that masks an 83.2-hour outage exposed by Namecoin, Elastos, and coinbase timestamps.",
+    "body": "At Bitcoin height `652,526` (canonical winner F2Pool at `2020-10-13 10:39:20 UTC`), Binance Pool produced five distinct full-difficulty stale blocks, foregoing `31.25 BTC` in block subsidies alone.[^1]\n\nAll five stale headers carry the exact same Bitcoin header `nTime` (`2020-10-13 10:39:30 UTC`), making them look like `-10s` races on a Bitcoin-header-only view. The coinbase and child-chain timestamps tell a different story: each block's coinbase `scriptSig` embeds an advancing little-endian Unix stamp before `hz/Binance/` (`2020-10-13 13:09:07` through `2020-10-16 21:50:46 UTC`), aligned within minutes with Namecoin (`528,344` to `528,877`) and Elastos (`749,387` to `751,899`; Binance Pool supports Elastos merged mining[^2]) child blocks spanning `2.5` to `83.2` hours after the frozen header time. Because those advancing child blocks enter the canonical Namecoin and Elastos chains at progressively later heights, the work unambiguously postdates the frozen `10:39:30 UTC` header.\n\nAcross the exact `83.2`-hour span (`2020-10-13 10:39:30` to `2020-10-16 21:50:46 UTC`), Binance Pool mined `31` normal canonical Bitcoin blocks (first and last Binance-mined blocks in the window: `652,544` and `653,061`). The pattern is consistent with a single regional job server (`hz`) whose Bitcoin tip feed froze on parent `652,525` while its AuxPoW child feeds and extra-nonce loop stayed live—a concrete demonstration of why self-reported Bitcoin `nTime` cannot be read as solve or propagation time.",
+    "anchors": [
+      { "kind": "btc-height", "value": "652526", "label": "canonical winner and 5 competing Binance stales" },
+      { "kind": "child-height", "value": "528344", "label": "first Namecoin witness (+2.5h)" },
+      { "kind": "child-height", "value": "528877", "label": "last Namecoin witness (+83.2h)" },
+      { "kind": "child-height", "value": "749387", "label": "first Elastos witness" },
+      { "kind": "child-height", "value": "751899", "label": "last Elastos witness" },
+      { "kind": "source", "value": "auxpow:namecoin" },
+      { "kind": "source", "value": "auxpow:elastos" },
+      { "kind": "pool", "value": "Binance Pool" }
+    ],
+    "figures": [
+      {
+        "kind": "event-timeline",
+        "caption": "Frozen Bitcoin header nTime versus job timestamps recorded in coinbase stamps, Namecoin, and Elastos proofs.",
+        "accessible_summary": "All five Binance Pool stale blocks at height 652,526 share a frozen Bitcoin nTime of 2020-10-13 10:39 UTC, while advancing Namecoin, Elastos, and coinbase timestamps place the work across 83.2 hours from 13 Oct 13:09 UTC to 16 Oct 21:50 UTC.",
+        "summary": [
+          { "label": "Stale blocks", "value": "5", "detail": "All at BTC 652,526 (31.25 BTC subsidy)" },
+          { "label": "Apparent delta", "value": "-10s", "detail": "Frozen header nTime 10:39:30 UTC" },
+          { "label": "Observed span", "value": "83.2 hours", "detail": "31 canonical Binance blocks mined elsewhere" }
+        ],
+        "x_ticks": [
+          "2020-10-13T10:39",
+          "2020-10-14T12:00",
+          "2020-10-15T15:05",
+          "2020-10-16T21:50"
+        ],
+        "events": [
+          { "t": "2020-10-13T10:39", "lane": "BTC header", "label": "5x frozen nTime", "detail": "10:39:30 UTC (-10s vs F2Pool)" },
+          { "t": "2020-10-13T13:09", "lane": "Child proofs", "label": "#1 (+2.5h)", "detail": "NMC 528,344 · ELA 749,387" },
+          { "t": "2020-10-14T03:51", "lane": "Child proofs", "label": "#2 (+17.2h)", "detail": "NMC 528,448 · ELA 749,855" },
+          { "t": "2020-10-15T15:05", "lane": "Child proofs", "label": "#3 (+52.4h)", "detail": "NMC 528,662 · ELA 750,961" },
+          { "t": "2020-10-15T21:06", "lane": "Child proofs", "label": "#4 (+58.5h)", "detail": "NMC 528,706 · ELA 751,138" },
+          { "t": "2020-10-16T21:50", "lane": "Child proofs", "label": "#5 (+83.2h)", "detail": "NMC 528,877 · ELA 751,899" }
+        ],
+        "intervals": [
+          { "from": "2020-10-13T10:39", "to": "2020-10-16T21:50", "lane": "BTC header", "label": "83.2h on stuck parent 652,525" }
+        ],
+        "note": "Coinbase stamps decoded from little-endian 4-byte job timestamps preceding hz/Binance/; advancing canonical Namecoin and Elastos block heights confirm the work postdates the frozen header."
+      }
+    ],
+    "references": [
+      { "id": 1, "label": "mempool.space - Canonical Bitcoin block 652,526", "url": "https://mempool.space/block/652526" },
+      { "id": 2, "label": "Binance Support - Elastos merged mining FAQ", "url": "https://www.binance.com/en/support/faq/detail/32843190fc1c4329a4df024339efa8d8" }
+    ]
+  },
+  {
+    "slug": "huobi-stale-cluster-2020-01",
+    "title": "Huobi Pool stales five of eight blocks across 16.5 hours on January 20, 2020",
+    "category": "pool-incident",
+    "status": "concluded",
+    "observed_at": "2020-01-20",
+    "published_at": "2026-12-30",
+    "affected_sources": [
+      "auxpow:namecoin",
+      "auxpow:elastos"
+    ],
+    "summary": "On January 20, 2020, Huobi Pool staled five full-difficulty blocks against three canonical wins across heights 613,646–613,758 (62.5% stale rate, 62.5 BTC subsidy), with header-time deficits up to 1,994 seconds.",
+    "body": "Between `05:22` and `21:55 UTC` on January 20, 2020, Huobi Pool produced five full-difficulty stale Bitcoin blocks (`613,646`, `613,657`, `613,661`, `613,748`, and `613,758`) while landing only three canonical blocks (`613,664`, `613,737`, and `613,739`) across the same `113`-block window—a `62.5%` stale rate representing `62.5 BTC` in foregone pre-halving block subsidies.[^1][^2]\n\nLike BTCC's January 2017 burst and Foundry USA's September 2025 cluster, every Huobi stale built directly on a canonical parent rather than forming a stale branch, and every stale carried a substantially earlier header timestamp than its canonical competitor (`86s`, `262s`, `677s`, `1,399s`, and `1,994s`—over `33` minutes early at height `613,748`, median `677s`).\n\nBoth Namecoin and Elastos preserved three of the five stales (`613,646`, `613,657`, `613,758`), with child timestamps from the same mining jobs consistent with each stale header's `nTime`. The pattern is consistent with a recurring Bitcoin block-submission or relay failure even though the corresponding AuxPoW proofs still reached the witnessing child chains normally.",
+    "anchors": [
+      { "kind": "btc-height", "value": "613646", "label": "first stale (677s deficit)" },
+      { "kind": "btc-height", "value": "613748", "label": "largest deficit (1,994s)" },
+      { "kind": "btc-height", "value": "613758", "label": "fifth and final stale (86s deficit)" },
+      { "kind": "source", "value": "auxpow:namecoin" },
+      { "kind": "source", "value": "auxpow:elastos" },
+      { "kind": "pool", "value": "Huobi Pool" }
+    ],
+    "figures": [
+      {
+        "kind": "series-chart",
+        "caption": "Header-time deficit versus canonical winner for each of Huobi Pool's five stale blocks on January 20, 2020.",
+        "accessible_summary": "Five Huobi Pool stale blocks between 05:22 and 21:55 UTC on January 20, 2020 show header-time deficits from 86 to 1,994 seconds (median 677 seconds).",
+        "summary": [
+          { "label": "Stale blocks", "value": "5 of 8", "detail": "62.5% stale rate (62.5 BTC subsidy)" },
+          { "label": "Cluster span", "value": "16.5 hours", "detail": "Heights 613,646 to 613,758" },
+          { "label": "Largest deficit", "value": "1,994s", "detail": "BTC 613,748 (33.2 min early)" }
+        ],
+        "y_label": "header-time deficit vs winner (s)",
+        "y_min": 0.0,
+        "y_max": 2200.0,
+        "series": [
+          {
+            "label": "One lollipop per Huobi Pool stale block",
+            "mark": "lollipop",
+            "points": [
+              { "t": "2020-01-20T05:22", "v": 677.0 },
+              { "t": "2020-01-20T07:24", "v": 1399.0 },
+              { "t": "2020-01-20T08:18", "v": 262.0 },
+              { "t": "2020-01-20T20:00", "v": 1994.0 },
+              { "t": "2020-01-20T21:55", "v": 86.0 }
+            ]
+          }
+        ],
+        "references": [
+          { "v": 677.0, "label": "Median deficit 677s" }
+        ],
+        "x_ticks": [
+          "2020-01-20T05:22",
+          "2020-01-20T10:00",
+          "2020-01-20T16:00",
+          "2020-01-20T21:55"
+        ],
+        "note": "Witnessed via auxpow:namecoin and auxpow:elastos; header and child timestamps are both miner-set within each job and cannot establish propagation latency."
+      }
+    ],
+    "references": [
+      { "id": 1, "label": "mempool.space - Canonical Bitcoin block 613,646", "url": "https://mempool.space/block/613646" },
+      { "id": 2, "label": "mempool.space - Canonical Bitcoin block 613,748", "url": "https://mempool.space/block/613748" }
+    ]
+  },
+  {
+    "slug": "november-2017-mining-turbulence",
+    "title": "Three pool fork and submission anomalies during November 2017's SegWit2x and BCH turbulence",
+    "category": "pool-incident",
+    "status": "concluded",
+    "observed_at": "2017-11-03",
+    "observed_until": "2017-11-18",
+    "published_at": "2026-12-30",
+    "affected_sources": [
+      "auxpow:namecoin",
+      "auxpow:emercoin"
+    ],
+    "summary": "Across fifteen days spanning the SegWit2x cancellation and Bitcoin Cash's DAA fork, Namecoin and Emercoin recover a ViaBTC depth-3 late branch, an F2Pool 80% stale burst, and an AntPool depth-2 late branch plus an invalid block.",
+    "body": "November 2017 was one of Bitcoin mining's most turbulent fortnights: SegWit2x organizers suspended the planned 2 MB hard fork on November 8,[^1] Bitcoin Cash activated its new Difficulty Adjustment Algorithm on November 13 amid sharp BTC/BCH hashpower swings,[^2] and the abandoned `BTC1` activation height (`494,784`) passed on November 17. AuxPoW records recover three distinct pool anomalies across three major operators inside those fifteen days.\n\nOn November 3, ViaBTC (`/ViaBTC/NYA/`) mined a three-block stale branch across heights `492,924` to `492,926`[^3]—the deepest single-pool stale branch after 2012 in the monitor's dataset. Namecoin witnesses (`368,774`, `368,779`, `368,782`) carry timestamps `38` to `62` minutes after the canonical winners (`-2,428s`, `-2,283s`, and `-3,720s` header deltas), consistent with an isolated node extending a local tip.\n\nOn November 10, F2Pool staled four full-difficulty blocks against a single canonical win across `31` heights (`493,930` twice, `493,957`, and `493,960`—an `80%` stale rate),[^4] with `19` to `47` minute early header deficits (`+1,159s` to `+2,822s`) consistent with the Namecoin and Emercoin child timestamps from the same mining jobs.\n\nEight days later on November 18, AntPool mined a two-block late stale branch (`494,892`–`494,893`,[^5] `87` and `164` minutes after canonical winners on Namecoin `370,949` and `370,957`), followed `40` blocks later by a consensus-invalid block at height `494,933`[^6] (catalogued as `bad-cb-amount` in the monitor's invalid-block registry).",
+    "anchors": [
+      { "kind": "btc-height", "value": "492924", "label": "ViaBTC depth-3 late branch start" },
+      { "kind": "btc-height", "value": "493930", "label": "F2Pool 4-of-5 stale burst start" },
+      { "kind": "btc-height", "value": "494892", "label": "AntPool depth-2 late branch start" },
+      { "kind": "btc-height", "value": "494933", "label": "AntPool bad-cb-amount invalid block" },
+      { "kind": "source", "value": "auxpow:namecoin" },
+      { "kind": "source", "value": "auxpow:emercoin" },
+      { "kind": "pool", "value": "ViaBTC" },
+      { "kind": "pool", "value": "F2Pool" },
+      { "kind": "pool", "value": "AntPool" }
+    ],
+    "figures": [
+      {
+        "kind": "event-timeline",
+        "caption": "Three recovered pool anomalies juxtaposed against the November 2017 SegWit2x and Bitcoin Cash milestones.",
+        "accessible_summary": "Between November 3 and November 18, 2017, ViaBTC mined a depth-3 late stale branch on Nov 3, SegWit2x was suspended on Nov 8, F2Pool suffered an 80% stale burst on Nov 10, Bitcoin Cash activated its DAA fork on Nov 13, BTC1 height 494,784 passed on Nov 17, and AntPool mined a depth-2 late branch plus an invalid block on Nov 18.",
+        "summary": [
+          { "label": "ViaBTC (3 Nov)", "value": "Depth-3", "detail": "492,924–492,926 (+38–62m late)" },
+          { "label": "F2Pool (10 Nov)", "value": "4 of 5 stale", "detail": "493,930–493,960 (19–47m early)" },
+          { "label": "AntPool (18 Nov)", "value": "Depth-2 + invalid", "detail": "494,892–494,893 (+87–164m) & 494,933" }
+        ],
+        "x_ticks": [
+          "2017-11-03T13:09",
+          "2017-11-08",
+          "2017-11-13",
+          "2017-11-18T14:37"
+        ],
+        "events": [
+          { "t": "2017-11-03T13:09", "lane": "Late branches", "label": "ViaBTC depth-3", "detail": "492,924–926 (+38–62m)" },
+          { "t": "2017-11-08T16:00", "lane": "Ecosystem", "label": "SegWit2x halted", "detail": "8 Nov notice" },
+          { "t": "2017-11-10T16:51", "lane": "Stale/Invalid", "label": "F2Pool 4/5 stale", "detail": "493,930–960 (19–47m early)" },
+          { "t": "2017-11-13T19:00", "lane": "Ecosystem", "label": "BCH DAA fork", "detail": "Difficulty upgrade" },
+          { "t": "2017-11-18T08:57", "lane": "Late branches", "label": "AntPool depth-2", "detail": "494,892–893 (+87–164m)" },
+          { "t": "2017-11-18T14:37", "lane": "Stale/Invalid", "label": "AntPool invalid", "detail": "494,933 bad-cb-amount" },
+          { "t": "2017-11-17T06:00", "lane": "Ecosystem", "label": "BTC1 height", "detail": "Block 494,784" }
+        ],
+        "note": "Recovered from auxpow:namecoin and auxpow:emercoin witnesses; ecosystem milestones provide context without asserting direct causation."
+      }
+    ],
+    "references": [
+      { "id": 1, "label": "TechCrunch - SegWit2x backers cancel plans for Bitcoin hard fork (Nov 8, 2017)", "url": "https://techcrunch.com/2017/11/08/segwit2x-backers-cancel-plans-for-bitcoin-hard-fork/" },
+      { "id": 2, "label": "Bitcoin.com News - Bitcoin Cash hard fork slated for November 13, 2017", "url": "https://news.bitcoin.com/bitcoin-cash-community-preps-for-a-hard-fork-slated-for-november-13/" },
+      { "id": 3, "label": "mempool.space - Canonical Bitcoin block 492,924", "url": "https://mempool.space/block/492924" },
+      { "id": 4, "label": "mempool.space - Canonical Bitcoin block 493,930", "url": "https://mempool.space/block/493930" },
+      { "id": 5, "label": "mempool.space - Canonical Bitcoin block 494,892", "url": "https://mempool.space/block/494892" },
+      { "id": 6, "label": "mempool.space - Canonical Bitcoin block 494,933", "url": "https://mempool.space/block/494933" }
+    ]
+  },
+  {
+    "slug": "btcc-stale-cluster-2017-01",
+    "title": "BTCC stales seven full-difficulty blocks in 20 hours on January 6, 2017",
+    "category": "pool-incident",
+    "status": "concluded",
+    "observed_at": "2017-01-06",
+    "published_at": "2026-12-30",
+    "affected_sources": [
+      "auxpow:namecoin"
+    ],
+    "summary": "On January 6, 2017, BTCC produced seven full-difficulty stale blocks against only six canonical blocks across heights 446,814–446,953 (87.5 BTC in foregone subsidies), showing the same single-parent early-header cluster signature later seen at Foundry USA.",
+    "body": "Across `19.7` hours on January 6, 2017 (`02:32` to `22:15 UTC`), BTCC produced seven full-difficulty stale Bitcoin blocks (`446,814`, `446,876`, `446,881`, `446,895`, `446,935`, `446,946`, and `446,953`) while landing only six canonical blocks in the same range—a `53.8%` stale rate worth `87.5 BTC` in foregone subsidies before transaction fees.[^1][^2]\n\nEvery stale in the cluster builds directly on a canonical parent rather than extending a prior stale, and every header carries a timestamp `128` to `977` seconds earlier than its canonical winner (median `175s`), consistent within seconds with the Namecoin child block timestamps from the same mining jobs. That signature is consistent with an intermittent block-submission or relay failure rather than a chain split or late-template bug.\n\nJanuary 6, 2017 also coincided with the People's Bank of China's Shanghai head office summoning BTCC executives amid sharp market volatility ahead of on-site exchange inspections days later.[^3] The monitor records only the on-chain stale burst and cannot determine whether operational distraction or unrelated pool infrastructure issues drove the failures.",
+    "anchors": [
+      { "kind": "btc-height", "value": "446814", "label": "first cluster stale (175s deficit)" },
+      { "kind": "btc-height", "value": "446895", "label": "largest deficit (977s)" },
+      { "kind": "btc-height", "value": "446953", "label": "seventh and final stale (963s deficit)" },
+      { "kind": "source", "value": "auxpow:namecoin" },
+      { "kind": "pool", "value": "BTCC" }
+    ],
+    "figures": [
+      {
+        "kind": "series-chart",
+        "caption": "Header-time deficit versus canonical winner for each of BTCC's seven stale blocks on January 6, 2017.",
+        "accessible_summary": "Seven BTCC stale blocks between 02:32 and 22:15 UTC on January 6, 2017 carry header timestamps 128 to 977 seconds earlier than their canonical winners, with a median deficit of 175 seconds.",
+        "summary": [
+          { "label": "Stale blocks", "value": "7 of 13", "detail": "53.8% stale rate (87.5 BTC subsidy)" },
+          { "label": "Cluster span", "value": "19.7 hours", "detail": "Heights 446,814 to 446,953" },
+          { "label": "Largest deficit", "value": "977s", "detail": "BTC 446,895 (median 175s)" }
+        ],
+        "y_label": "header-time deficit vs winner (s)",
+        "y_min": 0.0,
+        "y_max": 1100.0,
+        "series": [
+          {
+            "label": "One lollipop per BTCC stale block",
+            "mark": "lollipop",
+            "points": [
+              { "t": "2017-01-06T02:32", "v": 175.0 },
+              { "t": "2017-01-06T10:45", "v": 195.0 },
+              { "t": "2017-01-06T11:34", "v": 164.0 },
+              { "t": "2017-01-06T13:43", "v": 977.0 },
+              { "t": "2017-01-06T18:57", "v": 128.0 },
+              { "t": "2017-01-06T20:34", "v": 138.0 },
+              { "t": "2017-01-06T22:15", "v": 963.0 }
+            ]
+          }
+        ],
+        "references": [
+          { "v": 175.0, "label": "Median deficit 175s" }
+        ],
+        "x_ticks": [
+          "2017-01-06T02:32",
+          "2017-01-06T10:45",
+          "2017-01-06T16:00",
+          "2017-01-06T22:15"
+        ],
+        "note": "Witnessed via auxpow:namecoin; header and child timestamps are both miner-set within each job and cannot establish propagation latency."
+      }
+    ],
+    "references": [
+      { "id": 1, "label": "mempool.space - Canonical Bitcoin block 446,814", "url": "https://mempool.space/block/446814" },
+      { "id": 2, "label": "mempool.space - Canonical Bitcoin block 446,895", "url": "https://mempool.space/block/446895" },
+      { "id": 3, "label": "Fortune - China's central bank launches spot checks on Bitcoin exchanges (Jan 2017)", "url": "https://fortune.com/2017/01/11/bitcoin-pboc-exchanges-spot-checks/" }
+    ]
+  },
+  {
+    "slug": "btc-guild-22-day-stuck-tip-153211-2011-11",
+    "title": "BTC Guild mines 18 stale blocks at height 153,211 up to 22 days late",
+    "category": "pool-incident",
+    "status": "concluded",
+    "observed_at": "2011-11-15",
+    "observed_until": "2011-12-06",
+    "published_at": "2026-12-30",
+    "affected_sources": [
+      "auxpow:namecoin"
+    ],
+    "summary": "A PoolServerJ merge-mining server attributed to BTC Guild stayed pinned to Bitcoin parent 153,210 for 22.1 days after canonical block 153,211, producing 18 full-difficulty stale blocks across 20.9 days (900 BTC in 2011 subsidies) preserved by Namecoin.",
+    "body": "Canonical Bitcoin block `153,211` was mined on `2011-11-14 05:58:18 UTC`.[^1] Starting `28.4` hours later on `2011-11-15 10:23:50 UTC` and continuing through `2011-12-06 08:04:12 UTC` (`22.09` days after canonical `153,211`, spanning `20.9` days from first to last stale), a BTC Guild merge-mining server produced `18` distinct full-difficulty stale Bitcoin blocks all referencing parent `153,210`—foregoing `900 BTC` in `50 BTC` era subsidies.\n\nEvery stale coinbase starts with the `psj` prefix of `PoolServerJ` (an early Java pool server with native Namecoin AuxPoW support)[^2] and carries `Mined by BTC Guild`, while canonical Namecoin child heights advance smoothly from `28,477` to `32,044` with timestamps matching each Bitcoin header `nTime` within minutes. Unlike Binance Pool's frozen-clock incident at `652,526`, this server kept advancing its Bitcoin header `nTime` in real time up to `1,908,354` seconds (`530.1` hours) past the canonical winner.\n\nAcross the same canonical span (`153,211` to `156,300`), BTC Guild mined `438` normal canonical Bitcoin blocks—pointing to a single stranded `PoolServerJ` instance whose Bitcoin tip stalled while its Namecoin AuxPoW feed and live clock kept running.",
+    "anchors": [
+      { "kind": "btc-height", "value": "153211", "label": "canonical block and 18 competing BTC Guild stales" },
+      { "kind": "child-height", "value": "28477", "label": "first Namecoin witness (+28.4h)" },
+      { "kind": "child-height", "value": "32044", "label": "18th Namecoin witness (+530.1h)" },
+      { "kind": "source", "value": "auxpow:namecoin" },
+      { "kind": "pool", "value": "BTC Guild" }
+    ],
+    "figures": [
+      {
+        "kind": "series-chart",
+        "caption": "Hours elapsed after canonical block 153,211 for each of the 18 BTC Guild stale blocks.",
+        "accessible_summary": "Eighteen BTC Guild stale blocks at height 153,211 advance steadily across 20.9 days from 28.4 hours after canonical 153,211 on November 15, 2011 to 530.1 hours (22.1 days) later on December 6, 2011.",
+        "summary": [
+          { "label": "Stale blocks", "value": "18", "detail": "900 BTC in 50 BTC subsidies" },
+          { "label": "Max lag vs canonical", "value": "530.1 hours", "detail": "22.1 days past BTC 153,211 (20.9d span)" },
+          { "label": "Healthy pool output", "value": "438 blocks", "detail": "Canonical BTC Guild blocks in window" }
+        ],
+        "y_label": "hours after canonical 153,211",
+        "y_min": 0.0,
+        "y_max": 600.0,
+        "series": [
+          {
+            "label": "One lollipop per stale block (BTC header nTime)",
+            "mark": "lollipop",
+            "points": [
+              { "t": "2011-11-15T10:23", "v": 28.4 },
+              { "t": "2011-11-16T11:29", "v": 53.5 },
+              { "t": "2011-11-17T13:16", "v": 79.3 },
+              { "t": "2011-11-19T18:11", "v": 132.2 },
+              { "t": "2011-11-24T07:40", "v": 241.7 },
+              { "t": "2011-11-24T16:51", "v": 250.9 },
+              { "t": "2011-11-24T19:08", "v": 253.2 },
+              { "t": "2011-11-25T22:27", "v": 280.5 },
+              { "t": "2011-11-27T12:14", "v": 318.3 },
+              { "t": "2011-11-27T12:59", "v": 319.0 },
+              { "t": "2011-11-27T13:02", "v": 319.1 },
+              { "t": "2011-11-28T06:58", "v": 337.0 },
+              { "t": "2011-12-01T04:25", "v": 406.5 },
+              { "t": "2011-12-02T22:56", "v": 449.0 },
+              { "t": "2011-12-04T17:06", "v": 491.1 },
+              { "t": "2011-12-05T10:36", "v": 508.6 },
+              { "t": "2011-12-05T23:19", "v": 521.4 },
+              { "t": "2011-12-06T08:04", "v": 530.1 }
+            ]
+          }
+        ],
+        "x_ticks": [
+          "2011-11-15T10:23",
+          "2011-11-22",
+          "2011-11-29",
+          "2011-12-06T08:04"
+        ],
+        "note": "Witnessed via auxpow:namecoin (canonical heights 28,477–32,044); advancing Namecoin heights confirm the multi-week progression across all 18 blocks."
+      }
+    ],
+    "references": [
+      { "id": 1, "label": "mempool.space - Canonical Bitcoin block 153,211", "url": "https://mempool.space/block/153211" },
+      { "id": 2, "label": "Bitcoin Wiki - PoolServerJ", "url": "https://en.bitcoin.it/wiki/PoolServerJ" }
     ]
   }
 ];

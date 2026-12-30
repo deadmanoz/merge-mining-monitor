@@ -6,7 +6,10 @@ This changelog starts with the initial release.
 
 ## [Unreleased]
 
-- Mark the Elastos July 2026 exploit-halt finding (`elastos-exploit-halt-2026-07`) as concluded, adding post-recovery weekly counts, rewind-window totals, and the August postmortem citation.
+- Mark the Elastos July 2026 exploit-halt finding (`elastos-exploit-halt-2026-07`) as concluded, adding post-recovery weekly counts, rewind-window totals, ViaBTC's August 4 pool discontinuation, and the August postmortem citation.
+- Update the Hathor (`hathor-hashrate-collapse-2026-06`), Foundry exit (`foundry-exits-rsk-fractal-2026-06`), and Terracoin (`terracoin-full-difficulty-win-2026-05`) findings through `2026-12-30`, concluding Hathor after its November 17 block-weight recovery (~3,500× back to ~69) and 135 post-collapse F2Pool parents, extending Foundry's six-month zero tail (6,836 blocks), and recording Terracoin's June 27 witness (`3,246,084` / BTC `955,609`) with an event timeline.
+- Add 13 new editorial Findings covering protocol commitments (`CORE` and `EXSAT`), relationship signals / proxy clusters, multi-block stale branches, and historical submission-failure and stuck-tip incidents from 2011 through 2026 (with `series-chart` and `event-timeline` figures).
+- Unmap the shared Elastos reward address `EexDsiXag2rH4f7VTPNziYdGJdcxCnvGW6` from `braiins-pool` in `data/pools/child-identities/elastos_reward_address_registry.json` and add migration `0040_unmap_elastos_shared_reward_address.sql` to reset affected event attributions, recompute observation child pools, and queue affected parent headers for `relationship_summary` refresh. Apply `0040` under a stop/migrate/start rollout (stop all writers—pollers, Core follower, backfills, imports, and repair commands—run `just db-migrate-deploy`, then start only the new binary; see `docs/operations.md`).
 
 ## [0.13.1] - 2026-10-25
 

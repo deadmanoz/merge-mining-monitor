@@ -6,14 +6,44 @@
   "observed_at": "2026-05-20",
   "published_at": "2026-07-29",
   "affected_sources": ["auxpow:terracoin"],
-  "summary": "Post-cutoff Terracoin witnesses in May and August 2026 motivate continuous live capture alongside the pinned historical publication.",
-  "body": "Terracoin block `3,220,057` commits to canonical Bitcoin block `950,154` (absent from the earlier pinned snapshot), and block `3,288,246` commits to MiningDutch Bitcoin block `964,388` on 28 August 2026.[^1]\n\nLive capture and the refreshed Research publication authenticate both proofs through Bitcoin Core, while cursor and capture-error state track collection health independently of sparse Bitcoin-difficulty wins.",
+  "summary": "Three post-cutoff Terracoin witnesses in May, June, and August 2026 motivate continuous live capture alongside the pinned historical publication, even across multi-month quiet stretches.",
+  "body": "Three Terracoin blocks met full Bitcoin difficulty after the earlier pinned publication cutoff: Terracoin `3,220,057` committed to Mining-Dutch Bitcoin block `950,154` (`2026-05-20 00:13:28 UTC`), Terracoin `3,246,084` committed to Bitcoin block `955,609` (`2026-06-27 05:34:44 UTC`, unresolved pool), and Terracoin `3,288,246` committed to Mining-Dutch Bitcoin block `964,388` (`2026-08-28 04:20:56 UTC`).[^1][^2][^3] The May witness (`950,154`) was first surfaced in a retained June Terracoin node refresh prior to live polling; when continuous `auxpow:terracoin` capture deployed on September 29, 2026 (`v0.9.0`), Terracoin mainnet RPC backfill authenticated all three post-cutoff witnesses (`950,154`, `955,609`, and `964,388`, ingested September 30 through October 2).\n\nNo further Bitcoin-difficulty Terracoin witnesses have appeared between `964,388` and `2026-12-30` (Terracoin height `3,371,990`, Bitcoin `982,270`)—including three full months of continuous live polling since September 29—illustrating why live capture relies on cursor progress and capture-error state rather than event recency to judge collection health on low-hashrate AuxPoW chains. (Updated `2026-12-30` to add the June 27 witness and extend live-polling status through year-end.)",
   "anchors": [
-    { "kind": "btc-height", "value": "950154", "label": "recovered canonical parent" },
+    { "kind": "btc-height", "value": "950154", "label": "May 2026 witness (Mining-Dutch)" },
+    { "kind": "btc-height", "value": "955609", "label": "June 2026 witness (Unknown pool)" },
+    { "kind": "btc-height", "value": "964388", "label": "August 2026 witness (Mining-Dutch)" },
+    { "kind": "child-height", "value": "3220057", "label": "May Terracoin block" },
+    { "kind": "child-height", "value": "3246084", "label": "June Terracoin block" },
+    { "kind": "child-height", "value": "3288246", "label": "August Terracoin block" },
     { "kind": "source", "value": "auxpow:terracoin" }
   ],
-  "figures": [],
+  "figures": [
+    {
+      "kind": "event-timeline",
+      "caption": "Post-cutoff Bitcoin-difficulty Terracoin witnesses (May surfaced pre-live; all three authenticated via RPC backfill at v0.9.0 launch) and live polling through December 30, 2026.",
+      "accessible_summary": "Three Terracoin blocks met Bitcoin difficulty on May 20 (BTC 950,154, first surfaced in a June node refresh), June 27 (BTC 955,609), and August 28, 2026 (BTC 964,388), with all three authenticated via Terracoin RPC backfill when live polling launched on September 29, 2026; zero additional Bitcoin-difficulty wins appeared through December 30, 2026.",
+      "summary": [
+        { "label": "2026 post-cutoff wins", "value": "3", "detail": "20 May (pre-live), 27 Jun & 28 Aug (v0.9.0 backfill)" },
+        { "label": "Live polling start", "value": "29 Sep 2026", "detail": "Continuous capture since v0.9.0" },
+        { "label": "Quiet stretch", "value": "4 months", "detail": "0 wins since Aug through 30 Dec (TRC 3,371,990)" }
+      ],
+      "events": [
+        { "t": "2026-05-20T00:13", "lane": "TRC wins", "label": "BTC 950,154", "detail": "Mining-Dutch · TRC 3,220,057" },
+        { "t": "2026-06-27T05:34", "lane": "TRC wins", "label": "BTC 955,609", "detail": "Unknown · TRC 3,246,084" },
+        { "t": "2026-08-28T04:20", "lane": "TRC wins", "label": "BTC 964,388", "detail": "Mining-Dutch · TRC 3,288,246" },
+        { "t": "2026-09-29T00:00", "lane": "Live cursor", "label": "Live poller", "detail": "Deployed in v0.9.0" },
+        { "t": "2026-12-30T06:28", "lane": "Live cursor", "label": "Poller tip", "detail": "TRC 3,371,990" }
+      ],
+      "intervals": [
+        { "from": "2026-08-28", "to": "2026-12-30", "lane": "TRC wins", "label": "No BTC-difficulty wins" }
+      ],
+      "x_ticks": ["2026-05-20T00:13", "2026-07-01", "2026-08-28", "2026-11-01", "2026-12-30T06:28"],
+      "note": "BTC 950,154 was first reported from a retained June refresh prior to live capture; all three May–August 2026 witnesses were authenticated into live capture by v0.9.0 RPC backfill (30 Sep–2 Oct), followed by continuous live polling through 2026-12-30 (11,295 total events)."
+    }
+  ],
   "references": [
-    { "id": 1, "label": "mempool.space - Bitcoin block 950,154", "url": "https://mempool.space/block/950154" }
+    { "id": 1, "label": "mempool.space - Canonical Bitcoin block 950,154", "url": "https://mempool.space/block/950154" },
+    { "id": 2, "label": "mempool.space - Canonical Bitcoin block 955,609", "url": "https://mempool.space/block/955609" },
+    { "id": 3, "label": "mempool.space - Canonical Bitcoin block 964,388", "url": "https://mempool.space/block/964388" }
   ]
 }

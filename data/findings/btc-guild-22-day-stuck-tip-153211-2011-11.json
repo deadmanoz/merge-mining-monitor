@@ -1,0 +1,66 @@
+{
+  "slug": "btc-guild-22-day-stuck-tip-153211-2011-11",
+  "title": "BTC Guild mines 18 stale blocks at height 153,211 up to 22 days late",
+  "category": "pool-incident",
+  "status": "concluded",
+  "observed_at": "2011-11-15",
+  "observed_until": "2011-12-06",
+  "published_at": "2026-12-30",
+  "affected_sources": ["auxpow:namecoin"],
+  "summary": "A PoolServerJ merge-mining server attributed to BTC Guild stayed pinned to Bitcoin parent 153,210 for 22.1 days after canonical block 153,211, producing 18 full-difficulty stale blocks across 20.9 days (900 BTC in 2011 subsidies) preserved by Namecoin.",
+  "body": "Canonical Bitcoin block `153,211` was mined on `2011-11-14 05:58:18 UTC`.[^1] Starting `28.4` hours later on `2011-11-15 10:23:50 UTC` and continuing through `2011-12-06 08:04:12 UTC` (`22.09` days after canonical `153,211`, spanning `20.9` days from first to last stale), a BTC Guild merge-mining server produced `18` distinct full-difficulty stale Bitcoin blocks all referencing parent `153,210`—foregoing `900 BTC` in `50 BTC` era subsidies.\n\nEvery stale coinbase starts with the `psj` prefix of `PoolServerJ` (an early Java pool server with native Namecoin AuxPoW support)[^2] and carries `Mined by BTC Guild`, while canonical Namecoin child heights advance smoothly from `28,477` to `32,044` with timestamps matching each Bitcoin header `nTime` within minutes. Unlike Binance Pool's frozen-clock incident at `652,526`, this server kept advancing its Bitcoin header `nTime` in real time up to `1,908,354` seconds (`530.1` hours) past the canonical winner.\n\nAcross the same canonical span (`153,211` to `156,300`), BTC Guild mined `438` normal canonical Bitcoin blocks—pointing to a single stranded `PoolServerJ` instance whose Bitcoin tip stalled while its Namecoin AuxPoW feed and live clock kept running.",
+  "anchors": [
+    { "kind": "btc-height", "value": "153211", "label": "canonical block and 18 competing BTC Guild stales" },
+    { "kind": "child-height", "value": "28477", "label": "first Namecoin witness (+28.4h)" },
+    { "kind": "child-height", "value": "32044", "label": "18th Namecoin witness (+530.1h)" },
+    { "kind": "source", "value": "auxpow:namecoin" },
+    { "kind": "pool", "value": "BTC Guild" }
+  ],
+  "figures": [
+    {
+      "kind": "series-chart",
+      "caption": "Hours elapsed after canonical block 153,211 for each of the 18 BTC Guild stale blocks.",
+      "accessible_summary": "Eighteen BTC Guild stale blocks at height 153,211 advance steadily across 20.9 days from 28.4 hours after canonical 153,211 on November 15, 2011 to 530.1 hours (22.1 days) later on December 6, 2011.",
+      "summary": [
+        { "label": "Stale blocks", "value": "18", "detail": "900 BTC in 50 BTC subsidies" },
+        { "label": "Max lag vs canonical", "value": "530.1 hours", "detail": "22.1 days past BTC 153,211 (20.9d span)" },
+        { "label": "Healthy pool output", "value": "438 blocks", "detail": "Canonical BTC Guild blocks in window" }
+      ],
+      "y_label": "hours after canonical 153,211",
+      "y_min": 0,
+      "y_max": 600,
+      "series": [
+        {
+          "label": "One lollipop per stale block (BTC header nTime)",
+          "mark": "lollipop",
+          "points": [
+            { "t": "2011-11-15T10:23", "v": 28.4 },
+            { "t": "2011-11-16T11:29", "v": 53.5 },
+            { "t": "2011-11-17T13:16", "v": 79.3 },
+            { "t": "2011-11-19T18:11", "v": 132.2 },
+            { "t": "2011-11-24T07:40", "v": 241.7 },
+            { "t": "2011-11-24T16:51", "v": 250.9 },
+            { "t": "2011-11-24T19:08", "v": 253.2 },
+            { "t": "2011-11-25T22:27", "v": 280.5 },
+            { "t": "2011-11-27T12:14", "v": 318.3 },
+            { "t": "2011-11-27T12:59", "v": 319.0 },
+            { "t": "2011-11-27T13:02", "v": 319.1 },
+            { "t": "2011-11-28T06:58", "v": 337.0 },
+            { "t": "2011-12-01T04:25", "v": 406.5 },
+            { "t": "2011-12-02T22:56", "v": 449.0 },
+            { "t": "2011-12-04T17:06", "v": 491.1 },
+            { "t": "2011-12-05T10:36", "v": 508.6 },
+            { "t": "2011-12-05T23:19", "v": 521.4 },
+            { "t": "2011-12-06T08:04", "v": 530.1 }
+          ]
+        }
+      ],
+      "x_ticks": ["2011-11-15T10:23", "2011-11-22", "2011-11-29", "2011-12-06T08:04"],
+      "note": "Witnessed via auxpow:namecoin (canonical heights 28,477–32,044); advancing Namecoin heights confirm the multi-week progression across all 18 blocks."
+    }
+  ],
+  "references": [
+    { "id": 1, "label": "mempool.space - Canonical Bitcoin block 153,211", "url": "https://mempool.space/block/153211" },
+    { "id": 2, "label": "Bitcoin Wiki - PoolServerJ", "url": "https://en.bitcoin.it/wiki/PoolServerJ" }
+  ]
+}

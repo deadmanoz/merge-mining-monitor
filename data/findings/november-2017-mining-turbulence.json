@@ -1,0 +1,54 @@
+{
+  "slug": "november-2017-mining-turbulence",
+  "title": "Three pool fork and submission anomalies during November 2017's SegWit2x and BCH turbulence",
+  "category": "pool-incident",
+  "status": "concluded",
+  "observed_at": "2017-11-03",
+  "observed_until": "2017-11-18",
+  "published_at": "2026-12-30",
+  "affected_sources": ["auxpow:namecoin", "auxpow:emercoin"],
+  "summary": "Across fifteen days spanning the SegWit2x cancellation and Bitcoin Cash's DAA fork, Namecoin and Emercoin recover a ViaBTC depth-3 late branch, an F2Pool 80% stale burst, and an AntPool depth-2 late branch plus an invalid block.",
+  "body": "November 2017 was one of Bitcoin mining's most turbulent fortnights: SegWit2x organizers suspended the planned 2 MB hard fork on November 8,[^1] Bitcoin Cash activated its new Difficulty Adjustment Algorithm on November 13 amid sharp BTC/BCH hashpower swings,[^2] and the abandoned `BTC1` activation height (`494,784`) passed on November 17. AuxPoW records recover three distinct pool anomalies across three major operators inside those fifteen days.\n\nOn November 3, ViaBTC (`/ViaBTC/NYA/`) mined a three-block stale branch across heights `492,924` to `492,926`[^3]—the deepest single-pool stale branch after 2012 in the monitor's dataset. Namecoin witnesses (`368,774`, `368,779`, `368,782`) carry timestamps `38` to `62` minutes after the canonical winners (`-2,428s`, `-2,283s`, and `-3,720s` header deltas), consistent with an isolated node extending a local tip.\n\nOn November 10, F2Pool staled four full-difficulty blocks against a single canonical win across `31` heights (`493,930` twice, `493,957`, and `493,960`—an `80%` stale rate),[^4] with `19` to `47` minute early header deficits (`+1,159s` to `+2,822s`) consistent with the Namecoin and Emercoin child timestamps from the same mining jobs.\n\nEight days later on November 18, AntPool mined a two-block late stale branch (`494,892`–`494,893`,[^5] `87` and `164` minutes after canonical winners on Namecoin `370,949` and `370,957`), followed `40` blocks later by a consensus-invalid block at height `494,933`[^6] (catalogued as `bad-cb-amount` in the monitor's invalid-block registry).",
+  "anchors": [
+    { "kind": "btc-height", "value": "492924", "label": "ViaBTC depth-3 late branch start" },
+    { "kind": "btc-height", "value": "493930", "label": "F2Pool 4-of-5 stale burst start" },
+    { "kind": "btc-height", "value": "494892", "label": "AntPool depth-2 late branch start" },
+    { "kind": "btc-height", "value": "494933", "label": "AntPool bad-cb-amount invalid block" },
+    { "kind": "source", "value": "auxpow:namecoin" },
+    { "kind": "source", "value": "auxpow:emercoin" },
+    { "kind": "pool", "value": "ViaBTC" },
+    { "kind": "pool", "value": "F2Pool" },
+    { "kind": "pool", "value": "AntPool" }
+  ],
+  "figures": [
+    {
+      "kind": "event-timeline",
+      "caption": "Three recovered pool anomalies juxtaposed against the November 2017 SegWit2x and Bitcoin Cash milestones.",
+      "accessible_summary": "Between November 3 and November 18, 2017, ViaBTC mined a depth-3 late stale branch on Nov 3, SegWit2x was suspended on Nov 8, F2Pool suffered an 80% stale burst on Nov 10, Bitcoin Cash activated its DAA fork on Nov 13, BTC1 height 494,784 passed on Nov 17, and AntPool mined a depth-2 late branch plus an invalid block on Nov 18.",
+      "summary": [
+        { "label": "ViaBTC (3 Nov)", "value": "Depth-3", "detail": "492,924–492,926 (+38–62m late)" },
+        { "label": "F2Pool (10 Nov)", "value": "4 of 5 stale", "detail": "493,930–493,960 (19–47m early)" },
+        { "label": "AntPool (18 Nov)", "value": "Depth-2 + invalid", "detail": "494,892–494,893 (+87–164m) & 494,933" }
+      ],
+      "events": [
+        { "t": "2017-11-03T13:09", "lane": "Late branches", "label": "ViaBTC depth-3", "detail": "492,924–926 (+38–62m)" },
+        { "t": "2017-11-08T16:00", "lane": "Ecosystem", "label": "SegWit2x halted", "detail": "8 Nov notice" },
+        { "t": "2017-11-10T16:51", "lane": "Stale/Invalid", "label": "F2Pool 4/5 stale", "detail": "493,930–960 (19–47m early)" },
+        { "t": "2017-11-13T19:00", "lane": "Ecosystem", "label": "BCH DAA fork", "detail": "Difficulty upgrade" },
+        { "t": "2017-11-18T08:57", "lane": "Late branches", "label": "AntPool depth-2", "detail": "494,892–893 (+87–164m)" },
+        { "t": "2017-11-18T14:37", "lane": "Stale/Invalid", "label": "AntPool invalid", "detail": "494,933 bad-cb-amount" },
+        { "t": "2017-11-17T06:00", "lane": "Ecosystem", "label": "BTC1 height", "detail": "Block 494,784" }
+      ],
+      "x_ticks": ["2017-11-03T13:09", "2017-11-08", "2017-11-13", "2017-11-18T14:37"],
+      "note": "Recovered from auxpow:namecoin and auxpow:emercoin witnesses; ecosystem milestones provide context without asserting direct causation."
+    }
+  ],
+  "references": [
+    { "id": 1, "label": "TechCrunch - SegWit2x backers cancel plans for Bitcoin hard fork (Nov 8, 2017)", "url": "https://techcrunch.com/2017/11/08/segwit2x-backers-cancel-plans-for-bitcoin-hard-fork/" },
+    { "id": 2, "label": "Bitcoin.com News - Bitcoin Cash hard fork slated for November 13, 2017", "url": "https://news.bitcoin.com/bitcoin-cash-community-preps-for-a-hard-fork-slated-for-november-13/" },
+    { "id": 3, "label": "mempool.space - Canonical Bitcoin block 492,924", "url": "https://mempool.space/block/492924" },
+    { "id": 4, "label": "mempool.space - Canonical Bitcoin block 493,930", "url": "https://mempool.space/block/493930" },
+    { "id": 5, "label": "mempool.space - Canonical Bitcoin block 494,892", "url": "https://mempool.space/block/494892" },
+    { "id": 6, "label": "mempool.space - Canonical Bitcoin block 494,933", "url": "https://mempool.space/block/494933" }
+  ]
+}

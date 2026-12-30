@@ -1,0 +1,58 @@
+{
+  "slug": "btcc-stale-cluster-2017-01",
+  "title": "BTCC stales seven full-difficulty blocks in 20 hours on January 6, 2017",
+  "category": "pool-incident",
+  "status": "concluded",
+  "observed_at": "2017-01-06",
+  "published_at": "2026-12-30",
+  "affected_sources": ["auxpow:namecoin"],
+  "summary": "On January 6, 2017, BTCC produced seven full-difficulty stale blocks against only six canonical blocks across heights 446,814–446,953 (87.5 BTC in foregone subsidies), showing the same single-parent early-header cluster signature later seen at Foundry USA.",
+  "body": "Across `19.7` hours on January 6, 2017 (`02:32` to `22:15 UTC`), BTCC produced seven full-difficulty stale Bitcoin blocks (`446,814`, `446,876`, `446,881`, `446,895`, `446,935`, `446,946`, and `446,953`) while landing only six canonical blocks in the same range—a `53.8%` stale rate worth `87.5 BTC` in foregone subsidies before transaction fees.[^1][^2]\n\nEvery stale in the cluster builds directly on a canonical parent rather than extending a prior stale, and every header carries a timestamp `128` to `977` seconds earlier than its canonical winner (median `175s`), consistent within seconds with the Namecoin child block timestamps from the same mining jobs. That signature is consistent with an intermittent block-submission or relay failure rather than a chain split or late-template bug.\n\nJanuary 6, 2017 also coincided with the People's Bank of China's Shanghai head office summoning BTCC executives amid sharp market volatility ahead of on-site exchange inspections days later.[^3] The monitor records only the on-chain stale burst and cannot determine whether operational distraction or unrelated pool infrastructure issues drove the failures.",
+  "anchors": [
+    { "kind": "btc-height", "value": "446814", "label": "first cluster stale (175s deficit)" },
+    { "kind": "btc-height", "value": "446895", "label": "largest deficit (977s)" },
+    { "kind": "btc-height", "value": "446953", "label": "seventh and final stale (963s deficit)" },
+    { "kind": "source", "value": "auxpow:namecoin" },
+    { "kind": "pool", "value": "BTCC" }
+  ],
+  "figures": [
+    {
+      "kind": "series-chart",
+      "caption": "Header-time deficit versus canonical winner for each of BTCC's seven stale blocks on January 6, 2017.",
+      "accessible_summary": "Seven BTCC stale blocks between 02:32 and 22:15 UTC on January 6, 2017 carry header timestamps 128 to 977 seconds earlier than their canonical winners, with a median deficit of 175 seconds.",
+      "summary": [
+        { "label": "Stale blocks", "value": "7 of 13", "detail": "53.8% stale rate (87.5 BTC subsidy)" },
+        { "label": "Cluster span", "value": "19.7 hours", "detail": "Heights 446,814 to 446,953" },
+        { "label": "Largest deficit", "value": "977s", "detail": "BTC 446,895 (median 175s)" }
+      ],
+      "y_label": "header-time deficit vs winner (s)",
+      "y_min": 0,
+      "y_max": 1100,
+      "series": [
+        {
+          "label": "One lollipop per BTCC stale block",
+          "mark": "lollipop",
+          "points": [
+            { "t": "2017-01-06T02:32", "v": 175 },
+            { "t": "2017-01-06T10:45", "v": 195 },
+            { "t": "2017-01-06T11:34", "v": 164 },
+            { "t": "2017-01-06T13:43", "v": 977 },
+            { "t": "2017-01-06T18:57", "v": 128 },
+            { "t": "2017-01-06T20:34", "v": 138 },
+            { "t": "2017-01-06T22:15", "v": 963 }
+          ]
+        }
+      ],
+      "references": [
+        { "v": 175, "label": "Median deficit 175s" }
+      ],
+      "x_ticks": ["2017-01-06T02:32", "2017-01-06T10:45", "2017-01-06T16:00", "2017-01-06T22:15"],
+      "note": "Witnessed via auxpow:namecoin; header and child timestamps are both miner-set within each job and cannot establish propagation latency."
+    }
+  ],
+  "references": [
+    { "id": 1, "label": "mempool.space - Canonical Bitcoin block 446,814", "url": "https://mempool.space/block/446814" },
+    { "id": 2, "label": "mempool.space - Canonical Bitcoin block 446,895", "url": "https://mempool.space/block/446895" },
+    { "id": 3, "label": "Fortune - China's central bank launches spot checks on Bitcoin exchanges (Jan 2017)", "url": "https://fortune.com/2017/01/11/bitcoin-pboc-exchanges-spot-checks/" }
+  ]
+}

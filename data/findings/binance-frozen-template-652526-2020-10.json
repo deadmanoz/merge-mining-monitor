@@ -1,0 +1,51 @@
+{
+  "slug": "binance-frozen-template-652526-2020-10",
+  "title": "Binance Pool mines five stale blocks on a frozen 652,526 template over 83 hours",
+  "category": "pool-incident",
+  "status": "concluded",
+  "observed_at": "2020-10-13",
+  "observed_until": "2020-10-16",
+  "published_at": "2026-12-30",
+  "affected_sources": ["auxpow:namecoin", "auxpow:elastos"],
+  "summary": "Binance Pool produced five full-difficulty stale blocks at Bitcoin height 652,526 (~31.25 BTC in subsidies) carrying an identical frozen header timestamp that masks an 83.2-hour outage exposed by Namecoin, Elastos, and coinbase timestamps.",
+  "body": "At Bitcoin height `652,526` (canonical winner F2Pool at `2020-10-13 10:39:20 UTC`), Binance Pool produced five distinct full-difficulty stale blocks, foregoing `31.25 BTC` in block subsidies alone.[^1]\n\nAll five stale headers carry the exact same Bitcoin header `nTime` (`2020-10-13 10:39:30 UTC`), making them look like `-10s` races on a Bitcoin-header-only view. The coinbase and child-chain timestamps tell a different story: each block's coinbase `scriptSig` embeds an advancing little-endian Unix stamp before `hz/Binance/` (`2020-10-13 13:09:07` through `2020-10-16 21:50:46 UTC`), aligned within minutes with Namecoin (`528,344` to `528,877`) and Elastos (`749,387` to `751,899`; Binance Pool supports Elastos merged mining[^2]) child blocks spanning `2.5` to `83.2` hours after the frozen header time. Because those advancing child blocks enter the canonical Namecoin and Elastos chains at progressively later heights, the work unambiguously postdates the frozen `10:39:30 UTC` header.\n\nAcross the exact `83.2`-hour span (`2020-10-13 10:39:30` to `2020-10-16 21:50:46 UTC`), Binance Pool mined `31` normal canonical Bitcoin blocks (first and last Binance-mined blocks in the window: `652,544` and `653,061`). The pattern is consistent with a single regional job server (`hz`) whose Bitcoin tip feed froze on parent `652,525` while its AuxPoW child feeds and extra-nonce loop stayed live—a concrete demonstration of why self-reported Bitcoin `nTime` cannot be read as solve or propagation time.",
+  "anchors": [
+    { "kind": "btc-height", "value": "652526", "label": "canonical winner and 5 competing Binance stales" },
+    { "kind": "child-height", "value": "528344", "label": "first Namecoin witness (+2.5h)" },
+    { "kind": "child-height", "value": "528877", "label": "last Namecoin witness (+83.2h)" },
+    { "kind": "child-height", "value": "749387", "label": "first Elastos witness" },
+    { "kind": "child-height", "value": "751899", "label": "last Elastos witness" },
+    { "kind": "source", "value": "auxpow:namecoin" },
+    { "kind": "source", "value": "auxpow:elastos" },
+    { "kind": "pool", "value": "Binance Pool" }
+  ],
+  "figures": [
+    {
+      "kind": "event-timeline",
+      "caption": "Frozen Bitcoin header nTime versus job timestamps recorded in coinbase stamps, Namecoin, and Elastos proofs.",
+      "accessible_summary": "All five Binance Pool stale blocks at height 652,526 share a frozen Bitcoin nTime of 2020-10-13 10:39 UTC, while advancing Namecoin, Elastos, and coinbase timestamps place the work across 83.2 hours from 13 Oct 13:09 UTC to 16 Oct 21:50 UTC.",
+      "summary": [
+        { "label": "Stale blocks", "value": "5", "detail": "All at BTC 652,526 (31.25 BTC subsidy)" },
+        { "label": "Apparent delta", "value": "-10s", "detail": "Frozen header nTime 10:39:30 UTC" },
+        { "label": "Observed span", "value": "83.2 hours", "detail": "31 canonical Binance blocks mined elsewhere" }
+      ],
+      "events": [
+        { "t": "2020-10-13T10:39", "lane": "BTC header", "label": "5x frozen nTime", "detail": "10:39:30 UTC (-10s vs F2Pool)" },
+        { "t": "2020-10-13T13:09", "lane": "Child proofs", "label": "#1 (+2.5h)", "detail": "NMC 528,344 · ELA 749,387" },
+        { "t": "2020-10-14T03:51", "lane": "Child proofs", "label": "#2 (+17.2h)", "detail": "NMC 528,448 · ELA 749,855" },
+        { "t": "2020-10-15T15:05", "lane": "Child proofs", "label": "#3 (+52.4h)", "detail": "NMC 528,662 · ELA 750,961" },
+        { "t": "2020-10-15T21:06", "lane": "Child proofs", "label": "#4 (+58.5h)", "detail": "NMC 528,706 · ELA 751,138" },
+        { "t": "2020-10-16T21:50", "lane": "Child proofs", "label": "#5 (+83.2h)", "detail": "NMC 528,877 · ELA 751,899" }
+      ],
+      "intervals": [
+        { "from": "2020-10-13T10:39", "to": "2020-10-16T21:50", "lane": "BTC header", "label": "83.2h on stuck parent 652,525" }
+      ],
+      "x_ticks": ["2020-10-13T10:39", "2020-10-14T12:00", "2020-10-15T15:05", "2020-10-16T21:50"],
+      "note": "Coinbase stamps decoded from little-endian 4-byte job timestamps preceding hz/Binance/; advancing canonical Namecoin and Elastos block heights confirm the work postdates the frozen header."
+    }
+  ],
+  "references": [
+    { "id": 1, "label": "mempool.space - Canonical Bitcoin block 652,526", "url": "https://mempool.space/block/652526" },
+    { "id": 2, "label": "Binance Support - Elastos merged mining FAQ", "url": "https://www.binance.com/en/support/faq/detail/32843190fc1c4329a4df024339efa8d8" }
+  ]
+}

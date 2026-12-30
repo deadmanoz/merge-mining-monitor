@@ -30,6 +30,8 @@ mod historical_ingest;
 mod known_stale;
 #[path = "db_integration/migration_0034.rs"]
 mod migration_0034;
+#[path = "db_integration/migration_0040.rs"]
+mod migration_0040;
 #[path = "db_integration/mutation.rs"]
 mod mutation;
 #[path = "db_integration/orphan_classification.rs"]

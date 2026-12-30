@@ -137,6 +137,23 @@ just reconcile-read-model --all --source auxpow:hathor
 just rebuild-source-health
 ```
 
+### Elastos shared reward address unmap (0040)
+
+Migration `0040` revokes the misattributed Elastos reward address `EexDsiXag2rH4f7VTPNziYdGJdcxCnvGW6` (`braiins-pool`) and queues affected parent blocks for `relationship_summary` refresh. Follow a strict stop/migrate/start rollout:
+
+1. Stop **all** database writers before running `just db-migrate-deploy`: every chain poller, the Bitcoin Core follower, backfills, imports, and repair commands such as `reclassify-pools`. Migration `0040` takes `SHARE` locks on shared producer tables (`child_block_observation`, `merge_mining_event`, `event_pool_attribution`, `pool_identity`), and leaving `poll-elastos` running lets its startup-cached identity map keep writing `child_pool_id = braiins-pool` on near observations and fail FK checks on evidence captures.
+2. Run `just db-migrate-deploy` (or `just db-migrate-dev` on dev).
+3. Start **only the new binary** (whose embedded `elastos_reward_address_registry.json` omits the address). Rolling back to an older binary or running an old `reclassify-pools` binary re-inserts the `pool_identity` row permanently because child-identity seeding only adds missing rows.
+4. Verify after restart that the identity remains absent (expect `0`) and let the Core follower or `just sweep-relationship-signals` drain the queued headers:
+
+```sql
+SELECT count(*) FROM pool_identity
+ WHERE namespace = 'elastos_reward_address'
+   AND identifier = 'EexDsiXag2rH4f7VTPNziYdGJdcxCnvGW6';
+```
+
+If this check returns a non-zero count, an old binary re-seeded the row: stop the old binary immediately, ensure only the new binary is deployed, and ship a new append-only forward migration that repeats the unmap (since `0040` is already recorded as applied and will not re-run).
+
 ### Legacy upgrade: databases before 0007
 
 The following audit is only for an existing database that has **not** applied `0007`.

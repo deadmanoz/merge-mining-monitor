@@ -1,0 +1,56 @@
+{
+  "slug": "huobi-stale-cluster-2020-01",
+  "title": "Huobi Pool stales five of eight blocks across 16.5 hours on January 20, 2020",
+  "category": "pool-incident",
+  "status": "concluded",
+  "observed_at": "2020-01-20",
+  "published_at": "2026-12-30",
+  "affected_sources": ["auxpow:namecoin", "auxpow:elastos"],
+  "summary": "On January 20, 2020, Huobi Pool staled five full-difficulty blocks against three canonical wins across heights 613,646–613,758 (62.5% stale rate, 62.5 BTC subsidy), with header-time deficits up to 1,994 seconds.",
+  "body": "Between `05:22` and `21:55 UTC` on January 20, 2020, Huobi Pool produced five full-difficulty stale Bitcoin blocks (`613,646`, `613,657`, `613,661`, `613,748`, and `613,758`) while landing only three canonical blocks (`613,664`, `613,737`, and `613,739`) across the same `113`-block window—a `62.5%` stale rate representing `62.5 BTC` in foregone pre-halving block subsidies.[^1][^2]\n\nLike BTCC's January 2017 burst and Foundry USA's September 2025 cluster, every Huobi stale built directly on a canonical parent rather than forming a stale branch, and every stale carried a substantially earlier header timestamp than its canonical competitor (`86s`, `262s`, `677s`, `1,399s`, and `1,994s`—over `33` minutes early at height `613,748`, median `677s`).\n\nBoth Namecoin and Elastos preserved three of the five stales (`613,646`, `613,657`, `613,758`), with child timestamps from the same mining jobs consistent with each stale header's `nTime`. The pattern is consistent with a recurring Bitcoin block-submission or relay failure even though the corresponding AuxPoW proofs still reached the witnessing child chains normally.",
+  "anchors": [
+    { "kind": "btc-height", "value": "613646", "label": "first stale (677s deficit)" },
+    { "kind": "btc-height", "value": "613748", "label": "largest deficit (1,994s)" },
+    { "kind": "btc-height", "value": "613758", "label": "fifth and final stale (86s deficit)" },
+    { "kind": "source", "value": "auxpow:namecoin" },
+    { "kind": "source", "value": "auxpow:elastos" },
+    { "kind": "pool", "value": "Huobi Pool" }
+  ],
+  "figures": [
+    {
+      "kind": "series-chart",
+      "caption": "Header-time deficit versus canonical winner for each of Huobi Pool's five stale blocks on January 20, 2020.",
+      "accessible_summary": "Five Huobi Pool stale blocks between 05:22 and 21:55 UTC on January 20, 2020 show header-time deficits from 86 to 1,994 seconds (median 677 seconds).",
+      "summary": [
+        { "label": "Stale blocks", "value": "5 of 8", "detail": "62.5% stale rate (62.5 BTC subsidy)" },
+        { "label": "Cluster span", "value": "16.5 hours", "detail": "Heights 613,646 to 613,758" },
+        { "label": "Largest deficit", "value": "1,994s", "detail": "BTC 613,748 (33.2 min early)" }
+      ],
+      "y_label": "header-time deficit vs winner (s)",
+      "y_min": 0,
+      "y_max": 2200,
+      "series": [
+        {
+          "label": "One lollipop per Huobi Pool stale block",
+          "mark": "lollipop",
+          "points": [
+            { "t": "2020-01-20T05:22", "v": 677 },
+            { "t": "2020-01-20T07:24", "v": 1399 },
+            { "t": "2020-01-20T08:18", "v": 262 },
+            { "t": "2020-01-20T20:00", "v": 1994 },
+            { "t": "2020-01-20T21:55", "v": 86 }
+          ]
+        }
+      ],
+      "references": [
+        { "v": 677, "label": "Median deficit 677s" }
+      ],
+      "x_ticks": ["2020-01-20T05:22", "2020-01-20T10:00", "2020-01-20T16:00", "2020-01-20T21:55"],
+      "note": "Witnessed via auxpow:namecoin and auxpow:elastos; header and child timestamps are both miner-set within each job and cannot establish propagation latency."
+    }
+  ],
+  "references": [
+    { "id": 1, "label": "mempool.space - Canonical Bitcoin block 613,646", "url": "https://mempool.space/block/613646" },
+    { "id": 2, "label": "mempool.space - Canonical Bitcoin block 613,748", "url": "https://mempool.space/block/613748" }
+  ]
+}

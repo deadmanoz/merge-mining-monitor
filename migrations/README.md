@@ -76,6 +76,7 @@ SET recheck_pending_generation = recheck_pending_generation + 1,
 | `0037_rename_error_block_to_invalid_block.sql` | Renames `error_block` parent/block classification, `error-block-catalog` height source, `block.error_block_reason`, and `source_health.error_block_parents` to `invalid_block` equivalents. |
 | `0038_add_relationship_summary.sql` | Adds the derived `relationship_summary` table, its `relationship_refresh_queue`, and the rules-fingerprint and sweep-cursor columns; the table starts empty until `just rebuild-relationship-signals`. |
 | `0039_add_canonical_header_time_index.sql` | Adds a canonical-only `(btc_header_time, btc_height)` index on `block` for the mixed-signal navigator's orphan step heights. |
+| `0040_unmap_elastos_shared_reward_address.sql` | Revokes the shared Elastos reward address `EexDsiXag2rH4f7VTPNziYdGJdcxCnvGW6` -> `braiins-pool` mapping under a stop/migrate/start rollout (SHARE table locks), resets affected event attributions and observation child pools, and queues affected parents for `relationship_summary` refresh. |
 
 ## Reset Path
 
