@@ -1,5 +1,11 @@
 # Release Notes
 
+## [0.14.0] - 2026-12-30
+
+- Expand Findings from 6 to 19 articles covering Core DAO and exSat protocol commitments, cross-pool relationship signals and cutovers, multi-block stale branches, and historical stale-block and submission-failure incidents from 2011 through 2026.
+- Update the Hathor, Foundry USA, Elastos, and Terracoin findings through December 2026, concluding Hathor after its November block-weight recovery and Elastos after its July exploit halt and August postmortem.
+- Stop attributing the shared Elastos reward address `EexDsiXag2rH4f7VTPNziYdGJdcxCnvGW6` to Braiins Pool, clearing false Braiins mixed-signal flags on later Luxor and BTC.com blocks.
+
 ## [0.13.1] - 2026-10-25
 
 - Keep the stored Mixed signals results checked in production: the scheduled check that repairs them no longer waits on Bitcoin Core, which it never needed, so it can run beside the live site.
