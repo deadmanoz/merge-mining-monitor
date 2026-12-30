@@ -1,0 +1,47 @@
+{
+  "slug": "braiins-malformed-core-nested-header-2024-07",
+  "title": "Braiins Pool blocks carry Bitcoin's only malformed Core DAO OP_RETURN commitments",
+  "category": "pool-incident",
+  "status": "concluded",
+  "observed_at": "2024-07-23",
+  "observed_until": "2024-08-28",
+  "published_at": "2026-12-30",
+  "affected_sources": ["live-chaintip:bitcoin:core"],
+  "summary": "Across 982,270 canonical Bitcoin blocks through December 30, 2026, the protocol-commitment decoder finds only one malformed CORE script (nested_header), appearing on five Braiins Pool blocks immediately after a single valid block copying SpiderPool's payload.",
+  "body": "Core DAO delegated proof of work (DPoW) reads a 47-byte Bitcoin coinbase `OP_RETURN` script beginning with the 7-byte prefix `6a2d434f524501` (`OP_RETURN <45> CORE\\x01`), followed by a 20-byte validator address and a 20-byte reward address.[^1]\n\nAcross `982,270` canonical Bitcoin blocks through `2026-12-30`, the monitor records `103` distinct valid `CORE` scripts and exactly `1` malformed script (`nested_header`), appearing on five Braiins Pool (`/slush/`) blocks between July 24 and August 28, 2024. The day before those malformed blocks began, Braiins mined its only valid `CORE` commitment ever at height `853,556` (`2024-07-23 11:53:30 UTC`)—carrying a byte-for-byte copy of SpiderPool's active payload (validator `0x64db24a6...`, reward `0x96a66890...`).[^2]\n\nStarting at `853,776` (`2024-07-24 23:19:22 UTC`) and repeating on `854,803`, `856,445`, `858,198`, and `858,870`, the coinbase kept the same validator address and carried a distinct unmapped reward address (`0xd0f189ff...`, seen nowhere else in canonical valid `CORE` commitments) while prepending `6a2d434f524501` twice, producing a 54-byte double-wrapped script (`6a2d434f5245016a2d434f524501...`).[^3][^4] After `858,870`, Braiins Pool blocks carried no further `CORE` commitments, valid or malformed—consistent with a short-lived integration test that wrapped an already-prefixed output script. Because Braiins Pool blocks carried AntPool-associated child-chain reward addresses across November 2023 through June 2026, template authorship for these July–August 2024 blocks cannot be established from coinbase data alone.",
+  "anchors": [
+    { "kind": "btc-height", "value": "853556", "label": "single valid block copying SpiderPool payload" },
+    { "kind": "btc-height", "value": "853776", "label": "first double-wrapped nested_header block" },
+    { "kind": "btc-height", "value": "858870", "label": "fifth and final malformed CORE block" },
+    { "kind": "source", "value": "live-chaintip:bitcoin:core" },
+    { "kind": "pool", "value": "Braiins Pool" }
+  ],
+  "figures": [
+    {
+      "kind": "event-timeline",
+      "caption": "Complete Core DAO coinbase commitment sequence on Braiins Pool blocks from July 23 to August 28, 2024.",
+      "accessible_summary": "Braiins Pool blocks carried one valid CORE commitment matching SpiderPool's script at block 853,556 on July 23, 2024, followed by five malformed nested_header scripts at blocks 853,776, 854,803, 856,445, 858,198, and 858,870 through August 28, 2024.",
+      "summary": [
+        { "label": "Valid CORE blocks", "value": "1", "detail": "BTC 853,556 (SpiderPool payload)" },
+        { "label": "Malformed blocks", "value": "5", "detail": "Only malformed CORE script on chain" },
+        { "label": "Failure mode", "value": "nested_header", "detail": "6a2d434f524501 prepended twice" }
+      ],
+      "events": [
+        { "t": "2024-07-23T11:53", "lane": "Valid CORE", "label": "853,556", "detail": "SpiderPool 0x96a6..." },
+        { "t": "2024-07-24T23:19", "lane": "Malformed", "label": "853,776", "detail": "1st nested_header" },
+        { "t": "2024-07-31T11:52", "lane": "Malformed", "label": "854,803", "detail": "2nd nested_header" },
+        { "t": "2024-08-12T10:04", "lane": "Malformed", "label": "856,445", "detail": "3rd nested_header" },
+        { "t": "2024-08-24T05:12", "lane": "Malformed", "label": "858,198", "detail": "4th nested_header" },
+        { "t": "2024-08-28T21:27", "lane": "Malformed", "label": "858,870", "detail": "5th & final block" }
+      ],
+      "x_ticks": ["2024-07-23T11:53", "2024-08-01", "2024-08-15", "2024-08-28T21:27"],
+      "note": "Decoded from 982,270 canonical Bitcoin coinbases through 2026-12-30 via the protocol_commitment layer; a declared reward address is an association, not proof of account control or template authorship."
+    }
+  ],
+  "references": [
+    { "id": 1, "label": "Core DAO Docs - Satoshi Plus Delegated Proof of Work (DPoW)", "url": "https://docs.coredao.org/docs/Learn/core-concepts/satoshi-plus-consensus/DPoW" },
+    { "id": 2, "label": "mempool.space - Canonical Bitcoin block 853,556", "url": "https://mempool.space/block/853556" },
+    { "id": 3, "label": "mempool.space - Canonical Bitcoin block 853,776", "url": "https://mempool.space/block/853776" },
+    { "id": 4, "label": "mempool.space - Canonical Bitcoin block 858,870", "url": "https://mempool.space/block/858870" }
+  ]
+}

@@ -1,0 +1,116 @@
+{
+  "slug": "mara-exits-fractal-2026-02",
+  "title": "MARA Pool quietly exits Fractal Bitcoin after 16 months",
+  "category": "pool-exit",
+  "status": "concluded",
+  "observed_at": "2026-02-11",
+  "published_at": "2026-12-30",
+  "affected_sources": ["auxpow:fractal"],
+  "summary": "MARA Pool ended 16 months and 2,651 canonical Fractal Bitcoin merge-mined parents after Bitcoin block 936,002 on February 11, 2026, logging zero AuxPoW parents across 2,315 subsequent blocks.",
+  "body": "One month after Fractal Bitcoin's September 9, 2024 mainnet launch, MARA Pool began merge-mining Fractal at Bitcoin height `865,151` (`2024-10-11 07:42:38 UTC`).[^1][^2][^3] Across the next `16` months, MARA Pool contributed `2,651` canonical Fractal parents—between `134` and `217` per full month, covering `65%` to `82%` of its canonical Bitcoin block production.\n\nBitcoin block `936,002` (`2026-02-11 05:37:17 UTC`) was MARA Pool's final Fractal parent.[^4] Across the following `10.5` months through `2026-12-30` (Bitcoin `982,270`), MARA mined `2,315` consecutive canonical Bitcoin blocks with `0` Fractal parents and `0` witnesses on any other tracked AuxPoW chain.\n\nNo public announcement accompanied the exit. MARA Pool's February shutdown preceded Foundry USA's June 24 cutoff and Braiins Pool's June 30 departure from Fractal merged mining later in 2026.",
+  "anchors": [
+    { "kind": "btc-height", "value": "865151", "label": "first MARA Pool Fractal parent (11 Oct 2024)" },
+    { "kind": "btc-height", "value": "936002", "label": "final MARA Pool Fractal parent (11 Feb 2026)" },
+    { "kind": "source", "value": "auxpow:fractal" },
+    { "kind": "pool", "value": "MARA Pool" }
+  ],
+  "figures": [
+    {
+      "kind": "series-chart",
+      "caption": "Monthly canonical MARA Pool Bitcoin blocks versus Fractal Bitcoin merge-mined parents.",
+      "accessible_summary": "MARA Pool produced 116 to 217 Fractal parents per month from October 2024 through January 2026, dropped to 53 in February 2026 ending at block 936,002 on February 11, and recorded zero across March through December 2026.",
+      "summary": [
+        { "label": "Active window", "value": "16 months", "detail": "2,651 canonical Fractal parents" },
+        { "label": "Last parent", "value": "BTC 936,002", "detail": "11 Feb 2026 05:37:17 UTC" },
+        { "label": "Post-exit", "value": "0 / 2,315", "detail": "MARA blocks through 30 Dec 2026" }
+      ],
+      "y_label": "canonical MARA blocks / month",
+      "y_min": 0,
+      "y_max": 480,
+      "series": [
+        {
+          "label": "MARA canonical BTC blocks",
+          "mark": "line",
+          "style": "solid",
+          "points": [
+            { "t": "2024-10-01", "v": 199 },
+            { "t": "2024-11-01", "v": 254 },
+            { "t": "2024-12-01", "v": 249 },
+            { "t": "2025-01-01", "v": 217 },
+            { "t": "2025-02-01", "v": 206 },
+            { "t": "2025-03-01", "v": 242 },
+            { "t": "2025-04-01", "v": 204 },
+            { "t": "2025-05-01", "v": 280 },
+            { "t": "2025-06-01", "v": 207 },
+            { "t": "2025-07-01", "v": 207 },
+            { "t": "2025-08-01", "v": 208 },
+            { "t": "2025-09-01", "v": 218 },
+            { "t": "2025-10-01", "v": 180 },
+            { "t": "2025-11-01", "v": 200 },
+            { "t": "2025-12-01", "v": 215 },
+            { "t": "2026-01-01", "v": 220 },
+            { "t": "2026-02-01", "v": 204 },
+            { "t": "2026-03-01", "v": 229 },
+            { "t": "2026-04-01", "v": 212 },
+            { "t": "2026-05-01", "v": 235 },
+            { "t": "2026-06-01", "v": 253 },
+            { "t": "2026-07-01", "v": 197 },
+            { "t": "2026-08-01", "v": 215 },
+            { "t": "2026-09-01", "v": 232 },
+            { "t": "2026-10-01", "v": 228 },
+            { "t": "2026-11-01", "v": 212 },
+            { "t": "2026-12-01", "v": 162 }
+          ]
+        },
+        {
+          "label": "MARA Fractal parents",
+          "mark": "line",
+          "style": "dashed",
+          "points": [
+            { "t": "2024-10-01", "v": 116 },
+            { "t": "2024-11-01", "v": 206 },
+            { "t": "2024-12-01", "v": 171 },
+            { "t": "2025-01-01", "v": 176 },
+            { "t": "2025-02-01", "v": 169 },
+            { "t": "2025-03-01", "v": 180 },
+            { "t": "2025-04-01", "v": 166 },
+            { "t": "2025-05-01", "v": 217 },
+            { "t": "2025-06-01", "v": 156 },
+            { "t": "2025-07-01", "v": 134 },
+            { "t": "2025-08-01", "v": 137 },
+            { "t": "2025-09-01", "v": 157 },
+            { "t": "2025-10-01", "v": 143 },
+            { "t": "2025-11-01", "v": 142 },
+            { "t": "2025-12-01", "v": 163 },
+            { "t": "2026-01-01", "v": 165 },
+            { "t": "2026-02-01", "v": 53 },
+            { "t": "2026-03-01", "v": 0 },
+            { "t": "2026-04-01", "v": 0 },
+            { "t": "2026-05-01", "v": 0 },
+            { "t": "2026-06-01", "v": 0 },
+            { "t": "2026-07-01", "v": 0 },
+            { "t": "2026-08-01", "v": 0 },
+            { "t": "2026-09-01", "v": 0 },
+            { "t": "2026-10-01", "v": 0 },
+            { "t": "2026-11-01", "v": 0 },
+            { "t": "2026-12-01", "v": 0 }
+          ]
+        }
+      ],
+      "markers": [
+        { "t": "2026-02-11", "label": "Exit", "detail": "BTC 936,002 · 11 Feb" }
+      ],
+      "bands": [
+        { "from": "2026-02-11", "to": "2026-12-01", "label": "0 since 11 Feb", "detail": "2,315 MARA blocks" }
+      ],
+      "x_ticks": ["2024-10-01", "2025-04-01", "2025-10-01", "2026-02-11", "2026-07-01", "2026-12-01"],
+      "note": "UTC calendar months; December 2026 runs through 2026-12-30 (BTC 982,270). Queried 2026-12-30."
+    }
+  ],
+  "references": [
+    { "id": 1, "label": "Fractal Bitcoin - Mainnet Launching September 9, 2024", "url": "https://fractalbitcoin.io/updates/fractal-mainnet-launching-september-9-2024" },
+    { "id": 2, "label": "Fractal Bitcoin - 1-Year Update: Building Consistently, Scaling With Bitcoin", "url": "https://fractalbitcoin.io/updates/fractal-bitcoin-1-year-update-building-consistently-scaling-with-bitcoin" },
+    { "id": 3, "label": "mempool.space - Canonical Bitcoin block 865,151", "url": "https://mempool.space/block/865151" },
+    { "id": 4, "label": "mempool.space - Canonical Bitcoin block 936,002", "url": "https://mempool.space/block/936002" }
+  ]
+}

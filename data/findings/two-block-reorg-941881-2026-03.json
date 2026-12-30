@@ -1,0 +1,55 @@
+{
+  "slug": "two-block-reorg-941881-2026-03",
+  "title": "March 23, 2026 two-block Bitcoin reorg witnessed across five child chains",
+  "category": "chain-incident",
+  "status": "concluded",
+  "observed_at": "2026-03-23",
+  "published_at": "2026-12-30",
+  "affected_sources": ["auxpow:namecoin", "auxpow:rsk", "auxpow:elastos", "auxpow:fractal", "auxpow:syscoin"],
+  "summary": "On March 23, 2026, a two-block reorganization at heights 941,881–941,882—the only multi-block stale branch of 2024–2026—displaced an AntPool and ViaBTC branch behind Foundry USA's seven-block canonical streak.",
+  "body": "After Foundry USA mined canonical block `941,880` (`2026-03-23 15:48:05 UTC`), the Bitcoin tip split for two blocks: AntPool's competing `941,881` carries a header timestamp (`15:49:35 UTC`) `12` seconds earlier than Foundry's canonical `941,881` (`15:49:47 UTC`), and ViaBTC's competing `941,882` extending AntPool's branch carries a header timestamp (`15:51:19 UTC`) `6` seconds earlier than Foundry's canonical `941,882` (`15:51:25 UTC`).[^1][^2][^3]\n\nFoundry USA broke the tie with `941,883` (`15:54:49 UTC`) and mined seven consecutive canonical blocks (`941,879` through `941,885`) in `21` minutes `39` seconds, leaving `941,881`–`941,882` as the only depth-2 or deeper stale branch in the monitor across 2024–2026 (the first since height `775,827` in February 2023).[^1]\n\nAuxPoW capture (backfilled from the monitor's child-chain nodes) preserved both stale members across multiple chains: AntPool's `941,881` across four chains (`auxpow:namecoin` `817,176`, `auxpow:rsk` `8,655,949`, `auxpow:elastos` `2,175,018`, `auxpow:fractal` `1,615,393`) and ViaBTC's `941,882` across five chains (adding `auxpow:syscoin` `2,209,150`). Rootstock's uncle mechanism recorded both competing Bitcoin parents at the same RSK heights: AntPool's stale `941,881` won canonical RSK `8,655,949` while Foundry's canonical `941,881` became RSK uncle `0`, and both competing `941,882` parents survived as RSK uncles `0` and `1` at `8,655,953`.",
+  "anchors": [
+    { "kind": "btc-height", "value": "941880", "label": "branch point (Foundry USA)" },
+    { "kind": "btc-height", "value": "941881", "label": "AntPool stale (4 chains) vs Foundry canonical" },
+    { "kind": "btc-height", "value": "941882", "label": "ViaBTC stale (5 chains) vs Foundry canonical" },
+    { "kind": "btc-height", "value": "941883", "label": "Foundry tie-breaker" },
+    { "kind": "source", "value": "auxpow:namecoin" },
+    { "kind": "source", "value": "auxpow:rsk" },
+    { "kind": "source", "value": "auxpow:elastos" },
+    { "kind": "source", "value": "auxpow:fractal" },
+    { "kind": "source", "value": "auxpow:syscoin" },
+    { "kind": "pool", "value": "Foundry USA" },
+    { "kind": "pool", "value": "AntPool" },
+    { "kind": "pool", "value": "ViaBTC" }
+  ],
+  "figures": [
+    {
+      "kind": "event-timeline",
+      "caption": "Key inflection blocks of Foundry USA's seven-block canonical streak (941,879–941,885) versus the competing two-block AntPool/ViaBTC branch.",
+      "accessible_summary": "Between 15:43 and 16:04 UTC on March 23, 2026, Foundry USA mined seven consecutive canonical blocks from 941,879 through 941,885 while AntPool (941,881 at 15:49:35 UTC) and ViaBTC (941,882 at 15:51:19 UTC) formed a competing two-block branch witnessed across five AuxPoW chains.",
+      "summary": [
+        { "label": "Branch depth", "value": "2 blocks", "detail": "Only depth-2+ stale branch of 2024–2026" },
+        { "label": "Winning streak", "value": "7 blocks", "detail": "Foundry 941,879–941,885 in 21m 39s" },
+        { "label": "AuxPoW coverage", "value": "4 & 5 chains", "detail": "Including paired RSK canonical/uncle witnesses" }
+      ],
+      "events": [
+        { "t": "2026-03-23T15:43", "lane": "Canonical", "label": "941,879", "detail": "Foundry 15:43:07" },
+        { "t": "2026-03-23T15:49", "lane": "Stale branch", "label": "941,881 AntPool", "detail": "4 chains · 15:49:35" },
+        { "t": "2026-03-23T15:51", "lane": "Stale branch", "label": "941,882 ViaBTC", "detail": "5 chains · 15:51:19" },
+        { "t": "2026-03-23T15:48", "lane": "Canonical", "label": "941,880 split", "detail": "Foundry 15:48:05" },
+        { "t": "2026-03-23T16:04", "lane": "Canonical", "label": "941,885", "detail": "7th Foundry block" },
+        { "t": "2026-03-23T15:55", "lane": "Canonical", "label": "941,883 tie-break", "detail": "Foundry 15:54:49" }
+      ],
+      "intervals": [
+        { "from": "2026-03-23T15:43", "to": "2026-03-23T16:04", "lane": "Canonical", "label": "Foundry 7-block streak" }
+      ],
+      "x_ticks": ["2026-03-23T15:43", "2026-03-23T15:49", "2026-03-23T15:55", "2026-03-23T16:04"],
+      "note": "Checked against the stale-branch navigator through 2026-12-30 (BTC 982,270); intermediate canonical streak blocks 941,881, 941,882, and 941,884 are omitted from the marker dots for readability. Bitcoin header timestamps are self-reported."
+    }
+  ],
+  "references": [
+    { "id": 1, "label": "bnoc.xyz - Two-block reorg at height 941,880 (b10c)", "url": "https://bnoc.xyz/t/two-block-reorg-at-height-941880/97" },
+    { "id": 2, "label": "mempool.space - Canonical Bitcoin block 941,881", "url": "https://mempool.space/block/941881" },
+    { "id": 3, "label": "mempool.space - Canonical Bitcoin block 941,882", "url": "https://mempool.space/block/941882" }
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "slug": "bitdeer-lost-block-sichuan-blackout-2021-06",
+  "title": "Bitdeer loses a full-difficulty block during a 100-minute June 2021 gap",
+  "category": "pool-incident",
+  "status": "concluded",
+  "observed_at": "2021-06-21",
+  "observed_until": "2021-06-22",
+  "published_at": "2026-12-30",
+  "affected_sources": ["auxpow:namecoin"],
+  "summary": "During a 99.9-minute canonical gap on June 21–22, 2021 amid China's Sichuan mining shutdowns, Namecoin 564,324 preserves a stale Bitdeer block for 688,437 that rival winner Braiins Pool built on in Namecoin 564,325 six minutes before its canonical Bitcoin header timestamp (assuming an accurate Braiins Pool clock).",
+  "body": "Immediately after Sichuan authorities ordered hydroelectric cryptocurrency mining farms shut down by June 20, 2021 amid sharp global hashrate declines, Bitcoin experienced a `99.9`-minute canonical gap between block `688,436` (MARA Pool, `2021-06-21 23:28:29 UTC`) and canonical block `688,437` (Braiins Pool, `2021-06-22 01:08:25 UTC`).[^1][^2][^3][^4]\n\nNamecoin block `564,324` (`child_block_time` `2021-06-22 00:01:37 UTC`) preserves a competing full-difficulty Bitcoin header for height `688,437` attributed to Bitdeer (`6.25 BTC` in foregone subsidy). Bitdeer's Bitcoin header `nTime` (`2021-06-21 23:28:39 UTC`) sits `+5,986` seconds earlier than Braiins Pool's canonical `688,437`—the largest positive header-time deficit of any post-2016 stale block in the monitor's archive.\n\nNeither Bitdeer's Bitcoin `nTime` (`23:28:39 UTC`) nor its own Namecoin `564,324` timestamp (`00:01:37 UTC`) upper-bounds when Bitdeer solved the block, because both are miner-set template timestamps fixed before hashing within the same job (an honest `00:01:37` clock puts the solve at or after `00:01:37`, about `33` minutes—`32` minutes `58` seconds—after the stale Bitcoin `nTime`). An independent upper bound comes from the very next canonical Namecoin block, `564,325`, which builds directly on `564,324` and was mined by Braiins Pool—the same pool that won canonical Bitcoin `688,437`. Namecoin `564,325` carries a Braiins Pool template timestamp of `01:02:25 UTC` (alongside Braiins Pool's RSK block `3,454,419` at `01:08:01 UTC`, just before canonical Bitcoin `688,437` at `01:08:25 UTC`). Assuming an accurate Braiins Pool Namecoin clock, Bitdeer's `564,324`—carrying Bitdeer's valid Bitcoin `688,437` header in its AuxPoW—had already reached the Namecoin network at least `6` minutes before Braiins Pool's winning Bitcoin header timestamp, so Braiins Pool built Namecoin `564,325` atop Bitdeer's block while mining a competing Bitcoin `688,437` atop MARA's `688,436`. Bitdeer still landed three canonical Bitcoin blocks across `688,400` to `688,500`, consistent with a transient Bitcoin submission or relay failure rather than a total pool outage.",
+  "anchors": [
+    { "kind": "btc-height", "value": "688436", "label": "prior canonical block (MARA Pool)" },
+    { "kind": "btc-height", "value": "688437", "label": "Bitdeer stale and Braiins canonical winner" },
+    { "kind": "child-height", "value": "564324", "label": "Bitdeer Namecoin witness (00:01:37 UTC)" },
+    { "kind": "child-height", "value": "564325", "label": "Braiins Namecoin child built on 564,324 (01:02:25 UTC)" },
+    { "kind": "source", "value": "auxpow:namecoin" },
+    { "kind": "pool", "value": "Bitdeer" }
+  ],
+  "figures": [
+    {
+      "kind": "event-timeline",
+      "caption": "Canonical 99.9-minute gap at height 688,437 versus Bitdeer's stale header and the consecutive canonical Namecoin blocks 564,324 and 564,325.",
+      "accessible_summary": "Between canonical block 688,436 at 23:28 UTC on June 21, 2021 and canonical block 688,437 at 01:08 UTC on June 22, Bitdeer's stale block carries nTime 23:28:39 UTC and Namecoin 564,324 carries template time 00:01:37 UTC; rival winner Braiins Pool built Namecoin 564,325 on top of 564,324 with template time 01:02:25 UTC, six minutes before its canonical Bitcoin 688,437 header at 01:08:25 UTC.",
+      "summary": [
+        { "label": "Canonical gap", "value": "99.9 min", "detail": "BTC 688,436 to 688,437" },
+        { "label": "Header deficit", "value": "+5,986s", "detail": "Largest post-2016 early-stale deficit" },
+        { "label": "Rival NMC bound", "value": "6.0 min", "detail": "Braiins NMC 564,325 built on 564,324 at 01:02" }
+      ],
+      "events": [
+        { "t": "2021-06-21T23:28", "lane": "Canonical BTC", "label": "688,436 MARA", "detail": "23:28:29 UTC" },
+        { "t": "2021-06-21T23:29", "lane": "Bitdeer stale", "label": "Stale nTime", "detail": "23:28:39 UTC (+5,986s)" },
+        { "t": "2021-06-22T00:01", "lane": "Bitdeer stale", "label": "NMC 564,324", "detail": "Template 00:01:37 UTC" },
+        { "t": "2021-06-22T01:02", "lane": "Namecoin tip", "label": "NMC 564,325", "detail": "Braiins on 564,324 (01:02:25)" },
+        { "t": "2021-06-22T01:08", "lane": "Canonical BTC", "label": "688,437 Braiins", "detail": "01:08:25 UTC" }
+      ],
+      "intervals": [
+        { "from": "2021-06-21T23:28", "to": "2021-06-22T01:08", "lane": "Canonical BTC", "label": "99.9-minute drought" }
+      ],
+      "x_ticks": ["2021-06-21T23:28", "2021-06-22T00:01", "2021-06-22T00:35", "2021-06-22T01:08"],
+      "note": "Positive delta means the stale header timestamp precedes canonical 688,437. Child block timestamps are miner-set before hashing; Braiins Pool building NMC 564,325 atop 564,324 provides the independent upper bound."
+    }
+  ],
+  "references": [
+    { "id": 1, "label": "mempool.space - Canonical Bitcoin block 688,436", "url": "https://mempool.space/block/688436" },
+    { "id": 2, "label": "mempool.space - Canonical Bitcoin block 688,437", "url": "https://mempool.space/block/688437" },
+    { "id": 3, "label": "Global Times - China to shut down over 90% of its Bitcoin mining capacity after local bans (Jun 20, 2021)", "url": "https://www.globaltimes.cn/page/202106/1226598.shtml" },
+    { "id": 4, "label": "CoinDesk Research - Q2 2021 Quarterly Review", "url": "https://downloads.coindesk.com/research/A-New-Crypto-Bear-Market-Begins-CoinDesk-Quarterly-Review-2021-Q2.pdf" }
+  ]
+}
