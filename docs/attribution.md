@@ -39,6 +39,7 @@ Additional registries map chain-native identifiers to pools:
 Registries are intentionally conservative.
 A child identifier is promoted when it is stable enough to be useful and has evidence beyond a single coincidental same-event Bitcoin parent tag.
 Ambiguous, rotating, or spoofable identifiers stay unresolved.
+Unlike protocol-account registries (which the Bitcoin Core follower reconciles to match the JSON file at startup), child-identity seeding only inserts missing rows and never deletes unlisted mappings; revoking or unmapping a previously seeded child identity therefore requires removing it from the registry JSON and shipping a forward SQL migration (such as `0040_unmap_elastos_shared_reward_address.sql`) under a stop/migrate/start rollout.
 
 Qbit child coinbase tags use the same embedded pool snapshot as the other Bitcoin-style child blocks.
 Capture verifies the full child transaction merkle root and native coinbase height before storing its txid, script, and outputs.

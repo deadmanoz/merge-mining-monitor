@@ -7,6 +7,7 @@ This changelog starts with the initial release.
 ## [Unreleased]
 
 - Mark the Elastos July 2026 exploit-halt finding (`elastos-exploit-halt-2026-07`) as concluded, adding post-recovery weekly counts, rewind-window totals, and the August postmortem citation.
+- Unmap the shared Elastos reward address `EexDsiXag2rH4f7VTPNziYdGJdcxCnvGW6` from `braiins-pool` in `data/pools/child-identities/elastos_reward_address_registry.json` and add migration `0040_unmap_elastos_shared_reward_address.sql` to reset affected event attributions, recompute observation child pools, and queue affected parent headers for `relationship_summary` refresh. Apply `0040` under a stop/migrate/start rollout (stop all writers—pollers, Core follower, backfills, imports, and repair commands—run `just db-migrate-deploy`, then start only the new binary; see `docs/operations.md`).
 
 ## [0.13.1] - 2026-10-25
 

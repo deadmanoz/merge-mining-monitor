@@ -407,6 +407,13 @@ mod tests {
                 .iter()
                 .all(|entry| entry.address.starts_with('E'))
         );
+        assert!(
+            registry
+                .entries
+                .iter()
+                .all(|entry| entry.address != "EexDsiXag2rH4f7VTPNziYdGJdcxCnvGW6"),
+            "shared Braiins/Luxor/BTC.com Elastos wallet must remain unmapped"
+        );
     }
 
     #[test]

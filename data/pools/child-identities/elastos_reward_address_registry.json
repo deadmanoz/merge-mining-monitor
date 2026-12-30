@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-06-24",
+  "generated_at": "2026-12-30",
   "scope": "Elastos child coinbase reward address -> pool identity registry for merge-mined child-miner attribution.",
   "source": {
     "name": "project-maintained elastos child-payout registry",
@@ -20,21 +20,6 @@
         "btc_parent_pool_reconciliation": "292 active merge-mined blocks carry this address; their independently BTC-coinbase-attributed parents reconcile to {'antpool': 292} (purity 1.000).",
         "web_verification": "insufficient",
         "note": "reward address is the reliable key; minerinfo 'Antpool' is also stamped by secpool"
-      }
-    },
-    {
-      "address": "EexDsiXag2rH4f7VTPNziYdGJdcxCnvGW6",
-      "pool_slug": "braiins-pool",
-      "pool_canonical_name": "Braiins Pool",
-      "evidence": {
-        "support_sources": [
-          "https://blockchain.elastos.io/address/EexDsiXag2rH4f7VTPNziYdGJdcxCnvGW6",
-          "https://blog.elastos.net/news/elastos-merged-mining-explained-harnessing-bitcoins-strength-for-security/",
-          "https://academy.braiins.com/en/braiins-pool/rewards-and-payouts/"
-        ],
-        "btc_parent_pool_reconciliation": "29 active merge-mined blocks carry this address; their independently BTC-coinbase-attributed parents reconcile to {'braiins-pool': 28, 'redrock-pool': 1} (purity 0.966).",
-        "web_verification": "insufficient",
-        "note": "dominant braiins"
       }
     },
     {
@@ -83,5 +68,10 @@
         "web_verification": "corroborates"
       }
     }
-  ]
+  ],
+  "unmapped_shared_wallet": {
+    "address": "EexDsiXag2rH4f7VTPNziYdGJdcxCnvGW6",
+    "unmapped_on": "2026-12-30",
+    "reason": "Previously mapped to braiins-pool from a 29-block June 2026 sample (28 Braiins Pool, 1 RedRock Pool; web_verification insufficient). Disappeared from Braiins Pool after 2026-06-30 (BTC 956,019) when Braiins stopped mining AntPool-linked templates (0xB10C/mainnet-observer#186), then reappeared across 360+ Luxor and 30+ BTC.com blocks starting 2026-10-30 (BTC 973,761). Operator unconfirmed; revoked via migration 0040."
+  }
 }
